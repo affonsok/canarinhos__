@@ -36,13 +36,18 @@ function toTitle(folderName: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-async function main() {
-  console.log('🌱 Iniciando seed de materiais...');
+interface MaterialUpsertInput {
+  title: string;
+  type: 'audio' | 'score';
+  voicePart: VoicePart | null;
+  groupId: string;
+  localPath: string;
+  fileName: string;
+  mimeType: string;
+}
 
-  // Limpa dados anteriores
-  await prisma.practiceLog.deleteMany();
-  await prisma.material.deleteMany();
-  await prisma.materialGroup.deleteMany();
+async function main() {
+  console.log('🌱 Iniciando seed não destrutivo (upsert) de materiais...');
 
   const audioDir = path.join(MATERIALS_DIR, 'audio');
   const scoreDir = path.join(MATERIALS_DIR, 'score');
@@ -51,14 +56,16 @@ async function main() {
     throw new Error(`Diretórios de materiais não encontrados em ${MATERIALS_DIR}. Rode 'python scripts/organize_materials.py' primeiro.`);
   }
 
-  // Coleta todos os grupos únicos a partir das subpastas
-  const groupSlugs = new Set<string>();
+  const spotifySlug = 'religiosas-e-liturgicas-somos-os-teus-servidores-senhor';
+
+  // Coleta todos os grupos únicos a partir das subpastas + Spotify
+  const validGroupSlugs = new Set<string>([spotifySlug]);
 
   const collectGroups = (baseDir: string) => {
     if (!fs.existsSync(baseDir)) return;
     for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        groupSlugs.add(entry.name);
+        validGroupSlugs.add(entry.name);
       }
     }
   };
@@ -66,25 +73,66 @@ async function main() {
   collectGroups(audioDir);
   collectGroups(scoreDir);
 
-  // Cria os grupos
+  // Upsert dos grupos (preserva IDs e relações com RehearsalPlan)
   const groupMap = new Map<string, string>(); // slug → id
-  for (const slug of Array.from(groupSlugs).sort()) {
-    const group = await prisma.materialGroup.create({
-      data: {
-        name: toTitle(slug),
-        slug,
-      },
+  for (const slug of Array.from(validGroupSlugs).sort()) {
+    const groupName =
+      slug === spotifySlug ? 'Somos os Teus Servidores, Senhor!' : toTitle(slug);
+    const group = await prisma.materialGroup.upsert({
+      where: { slug },
+      update: { name: groupName },
+      create: { name: groupName, slug },
     });
     groupMap.set(slug, group.id);
-    console.log(`  📁 Grupo criado: ${group.name} (${slug})`);
   }
 
-  let materialCount = 0;
+  const validLocalPaths = new Set<string>();
+  let createdCount = 0;
+  let updatedCount = 0;
+  let unchangedCount = 0;
+
+  async function upsertMaterial(input: MaterialUpsertInput) {
+    validLocalPaths.add(input.localPath);
+    const existing = await prisma.material.findFirst({
+      where: { localPath: input.localPath },
+    });
+
+    if (!existing) {
+      await prisma.material.create({ data: input });
+      createdCount++;
+      return;
+    }
+
+    const changed =
+      existing.title !== input.title ||
+      existing.type !== input.type ||
+      existing.voicePart !== input.voicePart ||
+      existing.groupId !== input.groupId ||
+      existing.fileName !== input.fileName ||
+      existing.mimeType !== input.mimeType;
+
+    if (changed) {
+      await prisma.material.update({
+        where: { id: existing.id },
+        data: {
+          title: input.title,
+          type: input.type,
+          voicePart: input.voicePart,
+          groupId: input.groupId,
+          fileName: input.fileName,
+          mimeType: input.mimeType,
+        },
+      });
+      updatedCount++;
+    } else {
+      unchangedCount++;
+    }
+  }
 
   // Processa áudios
   if (fs.existsSync(audioDir)) {
     for (const groupSlug of fs.readdirSync(audioDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
-      const groupId = groupMap.get(groupSlug);
+      const groupId = groupMap.get(groupSlug)!;
       const dirPath = path.join(audioDir, groupSlug);
       for (const file of fs.readdirSync(dirPath).filter((f) => !f.startsWith('.'))) {
         const filePath = path.join(dirPath, file);
@@ -102,20 +150,16 @@ async function main() {
                 : ext === '.ogg'
                   ? 'audio/ogg'
                   : 'application/octet-stream';
-        const voicePart = detectVoicePart(file);
 
-        await prisma.material.create({
-          data: {
-            title: path.basename(file, ext).replace(/-/g, ' '),
-            type: 'audio',
-            voicePart,
-            groupId,
-            localPath: `materials/audio/${groupSlug}/${file}`,
-            fileName: file,
-            mimeType,
-          },
+        await upsertMaterial({
+          title: path.basename(file, ext).replace(/-/g, ' '),
+          type: 'audio',
+          voicePart: detectVoicePart(file),
+          groupId,
+          localPath: `materials/audio/${groupSlug}/${file}`,
+          fileName: file,
+          mimeType,
         });
-        materialCount++;
       }
     }
   }
@@ -123,7 +167,7 @@ async function main() {
   // Processa partituras
   if (fs.existsSync(scoreDir)) {
     for (const groupSlug of fs.readdirSync(scoreDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
-      const groupId = groupMap.get(groupSlug);
+      const groupId = groupMap.get(groupSlug)!;
       const dirPath = path.join(scoreDir, groupSlug);
       for (const file of fs.readdirSync(dirPath).filter((f) => !f.startsWith('.'))) {
         const filePath = path.join(dirPath, file);
@@ -133,48 +177,45 @@ async function main() {
         const ext = path.extname(file).toLowerCase();
         const mimeType = ext === '.pdf' ? 'application/pdf' : 'application/octet-stream';
 
-        await prisma.material.create({
-          data: {
-            title: path.basename(file, ext).replace(/-/g, ' '),
-            type: 'score',
-            groupId,
-            localPath: `materials/score/${groupSlug}/${file}`,
-            fileName: file,
-            mimeType,
-          },
+        await upsertMaterial({
+          title: path.basename(file, ext).replace(/-/g, ' '),
+          type: 'score',
+          voicePart: null,
+          groupId,
+          localPath: `materials/score/${groupSlug}/${file}`,
+          fileName: file,
+          mimeType,
         });
-        materialCount++;
       }
     }
   }
 
   // Faixa externa do Spotify: Somos os teus servidores, Senhor! (Coro Paulus)
-  const spotifySlug = 'religiosas-e-liturgicas-somos-os-teus-servidores-senhor';
-  let spotifyGroupId = groupMap.get(spotifySlug);
-  if (!spotifyGroupId) {
-    const spotifyGroup = await prisma.materialGroup.create({
-      data: {
-        name: 'Somos os Teus Servidores, Senhor!',
-        slug: spotifySlug,
-      },
-    });
-    spotifyGroupId = spotifyGroup.id;
-    groupMap.set(spotifySlug, spotifyGroupId);
-    console.log(`  📁 Grupo criado (Spotify): ${spotifyGroup.name} (${spotifySlug})`);
-  }
+  await upsertMaterial({
+    title: 'Todos (Spotify)',
+    type: 'audio',
+    voicePart: 'todos',
+    groupId: groupMap.get(spotifySlug)!,
+    localPath: 'https://open.spotify.com/track/0qF5lWPjtd2H7ydBxILPYp',
+    fileName: 'spotify-track-0qF5lWPjtd2H7ydBxILPYp',
+    mimeType: 'audio/spotify',
+  });
 
-  await prisma.material.create({
-    data: {
-      title: 'Todos (Spotify)',
-      type: 'audio',
-      voicePart: 'todos',
-      groupId: spotifyGroupId,
-      localPath: 'https://open.spotify.com/track/0qF5lWPjtd2H7ydBxILPYp',
-      fileName: 'spotify-track-0qF5lWPjtd2H7ydBxILPYp',
-      mimeType: 'audio/spotify',
+  // Remove apenas materiais e grupos obsoletos que não existem mais no acervo
+  const removedMaterials = await prisma.material.deleteMany({
+    where: {
+      OR: [
+        { localPath: null },
+        { localPath: { notIn: Array.from(validLocalPaths) } },
+      ],
     },
   });
-  materialCount++;
+
+  const removedGroups = await prisma.materialGroup.deleteMany({
+    where: {
+      slug: { notIn: Array.from(validGroupSlugs) },
+    },
+  });
 
   // Cria usuário de teste
   const testEmail = 'aluno@canarinhos.com';
@@ -215,7 +256,10 @@ async function main() {
     console.log('📢 Avisos de teste cadastrados com sucesso.');
   }
 
-  console.log(`✅ Seed concluído: ${groupMap.size} grupos, ${materialCount} materiais.`);
+  const totalMaterials = createdCount + updatedCount + unchangedCount;
+  console.log(
+    `✅ Seed concluído: ${groupMap.size} grupos, ${totalMaterials} materiais (${createdCount} criados, ${updatedCount} atualizados, ${unchangedCount} mantidos, ${removedMaterials.count} materiais removidos, ${removedGroups.count} grupos removidos).`
+  );
 }
 
 main()
