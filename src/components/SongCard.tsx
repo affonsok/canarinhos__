@@ -47,18 +47,26 @@ export function SongCard({
                 backgroundColor:
                   work.category === "natal"
                     ? "#fee2e2"
-                    : work.category === "missas"
+                    : work.category === "religiosas"
                     ? "#eff6ff"
                     : work.category === "classicos"
                     ? "#f5f3ff"
+                    : work.category === "salmos"
+                    ? "#fef3c7"
+                    : work.category === "hinos"
+                    ? "#e0e7ff"
                     : "#f0fdf4",
                 color:
                   work.category === "natal"
                     ? "#991b1b"
-                    : work.category === "missas"
+                    : work.category === "religiosas"
                     ? "#1e40af"
                     : work.category === "classicos"
                     ? "#5b21b6"
+                    : work.category === "salmos"
+                    ? "#92400e"
+                    : work.category === "hinos"
+                    ? "#3730a3"
                     : "#166534",
                 border: "1px solid rgba(0,0,0,0.06)",
               }}

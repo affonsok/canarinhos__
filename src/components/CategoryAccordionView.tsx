@@ -26,46 +26,40 @@ export function CategoryAccordionView({
 }: CategoryAccordionViewProps) {
   const sections = [
     {
-      id: "natal-2026",
-      title: "Especial de Natal 2026",
-      color: "red",
-      works: works.filter((w) => w.category === "natal"),
-    },
-    {
-      id: "missa-agosto",
-      title: "Missa de Agosto (Missa Simplex & Cantos Solenes)",
+      id: "religiosas",
+      title: "Religiosas & Litúrgicas (Missa Simplex, Pacem in Terris & Ofertório)",
       color: "blue",
-      works: works.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Agosto"
-      ),
-    },
-    {
-      id: "missa-maio",
-      title: "Missa de Maio (Ave Maria, Mãos Abertas, Panis Angelicus)",
-      color: "cyan",
-      works: works.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Maio"
-      ),
-    },
-    {
-      id: "missa-setembro",
-      title: "Missa de Setembro (São Vicente de Paulo)",
-      color: "indigo",
-      works: works.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Setembro"
-      ),
+      works: works.filter((w) => w.category === "religiosas"),
     },
     {
       id: "classicos",
-      title: "Repertório Clássico & Motetos Sacros",
+      title: "Clássicos (Mozart, Händel, Bach & Rutter)",
       color: "violet",
       works: works.filter((w) => w.category === "classicos"),
     },
     {
-      id: "mpb",
-      title: "MPB, Trilha Sonora & Coral Geral",
+      id: "salmos",
+      title: "Salmos Musicados",
+      color: "amber",
+      works: works.filter((w) => w.category === "salmos"),
+    },
+    {
+      id: "hinos",
+      title: "Hinos (Padroeiros & Solenes)",
+      color: "indigo",
+      works: works.filter((w) => w.category === "hinos"),
+    },
+    {
+      id: "populares",
+      title: "Populares (MPB, Trilha Sonora & Coral Geral)",
       color: "teal",
-      works: works.filter((w) => w.category === "mpb"),
+      works: works.filter((w) => w.category === "populares"),
+    },
+    {
+      id: "natal",
+      title: "Natal (Repertório Natalino)",
+      color: "red",
+      works: works.filter((w) => w.category === "natal"),
     },
   ];
 

@@ -4,6 +4,7 @@ import { EnsaiosDashboard } from "@/components/EnsaiosDashboard";
 import type { Announcement, Material, PracticeStats } from "@/components/types";
 import type { RankingUser } from "@/components/ChoirRanking";
 import type { EventItem } from "@/components/EventsManager";
+import type { RehearsalPlanItem } from "@/components/StudyScheduleCard";
 import type { StudentItem } from "@/components/StudentsManager";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -215,6 +216,38 @@ export default async function EnsaiosPage() {
     }));
   }
 
+  // 7. Carrega roteiros de estudo das próximas aulas (Quartas e Sextas) para TODOS os usuários
+  const dbPlans = await prisma.rehearsalPlan.findMany({
+    include: {
+      groups: {
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          materials: {
+            select: {
+              id: true,
+              title: true,
+              type: true,
+              voicePart: true,
+            },
+          },
+        },
+        orderBy: { name: "asc" },
+      },
+    },
+    orderBy: { classDate: "asc" },
+  });
+
+  const rehearsalPlans: RehearsalPlanItem[] = dbPlans.map((p) => ({
+    id: p.id,
+    title: p.title,
+    classDate: p.classDate.toISOString(),
+    dayOfWeek: p.dayOfWeek,
+    notes: p.notes,
+    groups: p.groups,
+  }));
+
   return (
     <EnsaiosDashboard
       user={{
@@ -229,6 +262,7 @@ export default async function EnsaiosPage() {
       ranking={ranking}
       events={events}
       students={students}
+      rehearsalPlans={rehearsalPlans}
       isAdmin={isAdmin}
     />
   );

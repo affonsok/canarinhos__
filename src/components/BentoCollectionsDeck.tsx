@@ -5,10 +5,12 @@ interface BentoCollectionsDeckProps {
   onSelectCategory: (category: string) => void;
   counts: {
     all: number;
-    natal: number;
-    missas: number;
+    religiosas: number;
     classicos: number;
-    mpb: number;
+    salmos: number;
+    hinos: number;
+    populares: number;
+    natal: number;
   };
 }
 
@@ -27,41 +29,57 @@ export function BentoCollectionsDeck({
       bgActive: "bg-[#edf4fb]",
     },
     {
-      id: "natal",
-      label: "Natal 2026",
-      count: counts.natal,
-      subtitle: "Especial de Fim de Ano",
-      borderActive: "border-red-600",
-      bgActive: "bg-red-50",
-    },
-    {
-      id: "missas",
-      label: "Missas & Liturgia",
-      count: counts.missas,
-      subtitle: "Simplex, Maio, Agosto, Set.",
+      id: "religiosas",
+      label: "Religiosas & Litúrgicas",
+      count: counts.religiosas,
+      subtitle: "Simplex, Pacem, Ofertório",
       borderActive: "border-blue-700",
       bgActive: "bg-blue-50",
     },
     {
       id: "classicos",
-      label: "Clássico & Sacro",
+      label: "Clássicos",
       count: counts.classicos,
-      subtitle: "Mozart, Aguiar, Rutter",
+      subtitle: "Mozart, Händel, Rutter, Bach",
       borderActive: "border-purple-700",
       bgActive: "bg-purple-50",
     },
     {
-      id: "mpb",
-      label: "MPB & Coral",
-      count: counts.mpb,
-      subtitle: "Barbatuques, Pixinguinha",
+      id: "salmos",
+      label: "Salmos",
+      count: counts.salmos,
+      subtitle: "Salmos Musicados",
+      borderActive: "border-amber-600",
+      bgActive: "bg-amber-50",
+    },
+    {
+      id: "hinos",
+      label: "Hinos",
+      count: counts.hinos,
+      subtitle: "Padroeiros & Solenes",
+      borderActive: "border-indigo-700",
+      bgActive: "bg-indigo-50",
+    },
+    {
+      id: "populares",
+      label: "Populares",
+      count: counts.populares,
+      subtitle: "MPB & Coral Geral",
       borderActive: "border-teal-700",
       bgActive: "bg-teal-50",
+    },
+    {
+      id: "natal",
+      label: "Natal",
+      count: counts.natal,
+      subtitle: "Repertório Natalino",
+      borderActive: "border-red-600",
+      bgActive: "bg-red-50",
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5 mb-3.5">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5 mb-3.5">
       {cards.map((card, idx) => {
         const isSelected = selectedCategory === card.id;
         const isFirst = idx === 0;

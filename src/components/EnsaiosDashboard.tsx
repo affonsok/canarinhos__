@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Container, Tabs, Box } from "@mantine/core";
 import {
   IconMicrophone,
@@ -14,7 +14,9 @@ import { MaterialsExplorer } from "@/components/MaterialsExplorer";
 import { ChoirRanking, type RankingUser } from "@/components/ChoirRanking";
 import { EventsManager, type EventItem } from "@/components/EventsManager";
 import { StudentsManager, type StudentItem } from "@/components/StudentsManager";
+import { StudyScheduleCard, type RehearsalPlanItem } from "@/components/StudyScheduleCard";
 import type { Announcement, Material, PracticeStats } from "@/components/types";
+import { groupMaterialsIntoWorks } from "@/lib/repertoireMetadata";
 
 interface EnsaiosDashboardProps {
   user: {
@@ -30,6 +32,7 @@ interface EnsaiosDashboardProps {
   ranking: RankingUser[];
   events: EventItem[];
   students: StudentItem[];
+  rehearsalPlans: RehearsalPlanItem[];
   isAdmin?: boolean;
 }
 
@@ -41,10 +44,16 @@ export function EnsaiosDashboard({
   ranking,
   events,
   students,
+  rehearsalPlans,
   isAdmin = false,
 }: EnsaiosDashboardProps) {
   const [activeTab, setActiveTab] = useState<string | null>("repertorio");
   const [quickVoiceFilter, setQuickVoiceFilter] = useState<string | null>(null);
+
+  const totalWorksCount = useMemo(
+    () => groupMaterialsIntoWorks(materials).length,
+    [materials]
+  );
 
   const nextEvent = events[0];
 
@@ -77,6 +86,16 @@ export function EnsaiosDashboard({
         />
 
         {/* ============================================================== */}
+        {/* 1.5 ROTEIRO DE ESTUDO PARA AS PRÓXIMAS AULAS (QUARTAS E SEXTAS) */}
+        {/* ============================================================== */}
+        <StudyScheduleCard
+          initialPlans={rehearsalPlans}
+          allMaterials={materials}
+          currentUserVoice={user.voicePart}
+          isAdmin={isAdmin}
+        />
+
+        {/* ============================================================== */}
         {/* 2. VISÃO ALUNO vs REGENTE (CONTROLE DE ACESSO POR PERFIL)      */}
         {/* ============================================================== */}
         {!isAdmin ? (
@@ -104,7 +123,7 @@ export function EnsaiosDashboard({
                   leftSection={<IconMicrophone size={15} />}
                   className="font-bold text-xs sm:text-sm py-2 px-3.5 rounded-xl transition-all data-[active=true]:bg-[#0c1e38] data-[active=true]:text-white data-[active=true]:shadow-xs text-slate-700 hover:bg-slate-100"
                 >
-                  Repertório Geral ({materials.length > 0 ? "25 Obras" : "0"})
+                  Repertório Geral ({totalWorksCount} {totalWorksCount === 1 ? "Obra" : "Obras"})
                 </Tabs.Tab>
 
                 <Tabs.Tab

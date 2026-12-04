@@ -47,7 +47,6 @@ export function MaterialsExplorer({
 
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedMissa, setSelectedMissa] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"cards" | "accordion" | "flat">("cards");
 
   // Reage a cliques externos de filtro por voz (ex: vindo do Bento Hero Cockpit)
@@ -62,7 +61,7 @@ export function MaterialsExplorer({
     }
   }, [externalVoiceFilter, normalizedUserVoice]);
 
-  // Agrupa os 97 materiais nas 25 obras musicais estruturadas
+  // Agrupa os materiais nas obras musicais estruturadas
   const allWorks = useMemo(() => {
     return groupMaterialsIntoWorks(initialMaterials);
   }, [initialMaterials]);
@@ -71,26 +70,12 @@ export function MaterialsExplorer({
   const categoryCounts = useMemo(() => {
     return {
       all: allWorks.length,
-      natal: allWorks.filter((w) => w.category === "natal").length,
-      missas: allWorks.filter((w) => w.category === "missas").length,
+      religiosas: allWorks.filter((w) => w.category === "religiosas").length,
       classicos: allWorks.filter((w) => w.category === "classicos").length,
-      mpb: allWorks.filter((w) => w.category === "mpb").length,
-    };
-  }, [allWorks]);
-
-  // Contadores de submissas
-  const missaCounts = useMemo(() => {
-    return {
-      all: allWorks.filter((w) => w.category === "missas").length,
-      agosto: allWorks.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Agosto"
-      ).length,
-      maio: allWorks.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Maio"
-      ).length,
-      setembro: allWorks.filter(
-        (w) => w.category === "missas" && w.subCategory === "Missa de Setembro"
-      ).length,
+      salmos: allWorks.filter((w) => w.category === "salmos").length,
+      hinos: allWorks.filter((w) => w.category === "hinos").length,
+      populares: allWorks.filter((w) => w.category === "populares").length,
+      natal: allWorks.filter((w) => w.category === "natal").length,
     };
   }, [allWorks]);
 
@@ -100,11 +85,6 @@ export function MaterialsExplorer({
       // 1. Filtro de Categoria Principal
       if (selectedCategory !== "all" && work.category !== selectedCategory) {
         return false;
-      }
-
-      // 2. Sub-filtro de Missas
-      if (selectedCategory === "missas" && selectedMissa !== "all") {
-        if (work.subCategory !== selectedMissa) return false;
       }
 
       // 3. Filtro de Naipe Vocal (Padronizado como Meu Naipe por Default)
@@ -135,7 +115,7 @@ export function MaterialsExplorer({
 
       return true;
     });
-  }, [allWorks, search, selectedCategory, selectedMissa, selectedVoice]);
+  }, [allWorks, search, selectedCategory, selectedVoice]);
 
   // Materiais filtrados para a visão "flat"
   const flatMaterials = useMemo(() => {
@@ -155,7 +135,6 @@ export function MaterialsExplorer({
   const handleClearFilters = () => {
     setSearch("");
     setSelectedCategory("all");
-    setSelectedMissa("all");
     setSelectedVoice("all");
     setOnlyMyVoice(false);
   };
@@ -163,7 +142,6 @@ export function MaterialsExplorer({
   const isFiltered =
     search.trim() !== "" ||
     selectedCategory !== "all" ||
-    selectedMissa !== "all" ||
     selectedVoice !== "all";
 
   return (
@@ -193,7 +171,7 @@ export function MaterialsExplorer({
               <p className="text-xs text-slate-300 line-clamp-1 mt-0.5">
                 {onlyMyVoice
                   ? `Mostrando somente as músicas que possuem faixas para o seu naipe.`
-                  : "Todas as 25 obras e todos os naipes estão visíveis."}
+                  : `Todas as ${allWorks.length} obras e todos os naipes estão visíveis.`}
               </p>
             </div>
           </div>
@@ -228,10 +206,7 @@ export function MaterialsExplorer({
       {/* ============================================================== */}
       <BentoCollectionsDeck
         selectedCategory={selectedCategory}
-        onSelectCategory={(cat) => {
-          setSelectedCategory(cat);
-          if (cat !== "missas") setSelectedMissa("all");
-        }}
+        onSelectCategory={(cat) => setSelectedCategory(cat)}
         counts={categoryCounts}
       />
 
@@ -239,34 +214,6 @@ export function MaterialsExplorer({
       {/* 3. CONSOLE DE CONTROLE COMPACTO (Busca, Naipe & Modos)         */}
       {/* ============================================================== */}
       <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
-        {/* Sub-filtro de Missas (aparece apenas quando a coleção de Missas está ativa) */}
-        {selectedCategory === "missas" && (
-          <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-blue-50/70 border border-blue-200/60 text-xs">
-            <span className="font-bold text-blue-900 mr-1">
-              Celebrar:
-            </span>
-            {[
-              { id: "all", label: `Todas as Missas (${missaCounts.all})` },
-              { id: "Missa de Agosto", label: `Missa de Agosto (${missaCounts.agosto})` },
-              { id: "Missa de Maio", label: `Missa de Maio (${missaCounts.maio})` },
-              { id: "Missa de Setembro", label: `Missa de Setembro (${missaCounts.setembro})` },
-            ].map((sub) => (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => setSelectedMissa(sub.id)}
-                className={`px-2.5 py-1.5 rounded-lg font-semibold transition-all min-h-[36px] ${
-                  selectedMissa === sub.id
-                    ? "bg-[#1e3a5f] text-white shadow-2xs"
-                    : "bg-white/80 hover:bg-white text-slate-700 border border-slate-200/80"
-                }`}
-              >
-                {sub.label}
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Linha Principal de Ferramentas: Busca + Seletor de Naipe + Alternador de Visualização */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           {/* Campo de Busca Rápida */}
