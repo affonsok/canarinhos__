@@ -253,42 +253,39 @@ export function StudentsManager({
       )}
 
       {/* Top Bar com Busca e Botão Novo Aluno */}
-      <Paper withBorder p="md" radius="md" bg="white" shadow="xs">
-        <Group justify="space-between" align="center" wrap="wrap" gap="md">
-          <TextInput
-            placeholder="Buscar por nome, login ou naipe..."
-            value={search}
-            onChange={(e) => setSearch(e.currentTarget.value)}
-            leftSection={<IconSearch size={16} />}
-            radius="md"
-            style={{ flex: 1, minWidth: 260 }}
-          />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741]">
+        <TextInput
+          placeholder="Buscar por nome, login ou naipe..."
+          value={search}
+          onChange={(e) => setSearch(e.currentTarget.value)}
+          leftSection={<IconSearch size={16} />}
+          radius="md"
+          style={{ flex: 1, minWidth: 260 }}
+        />
 
-          <Button
-            onClick={openCreate}
-            color="canarinhosBlue"
-            leftSection={<IconUserPlus size={16} />}
-            radius="md"
-          >
-            Cadastrar Novo Aluno
-          </Button>
-        </Group>
-      </Paper>
+        <Button
+          onClick={openCreate}
+          color="dasherPrimary"
+          leftSection={<IconUserPlus size={16} />}
+          radius="md"
+          className="font-semibold"
+        >
+          Cadastrar Novo Aluno
+        </Button>
+      </div>
 
       {/* Tabela de Alunos */}
-      <Paper withBorder radius="md" bg="white" shadow="xs" style={{ overflow: "hidden" }}>
-        <Box p="md" style={{ borderBottom: "1px solid #f1f5f9" }}>
-          <Group justify="space-between">
-            <Text fw={700} size="md" c="dark.8">
-              Lista de Cantores Cadastrados
-            </Text>
-            <Badge color="canarinhosBlue" variant="light">
-              {filtered.length} aluno(s)
-            </Badge>
-          </Group>
-        </Box>
+      <div className="rounded-2xl border border-[#dfe3e8] dark:border-[#2d3741] overflow-hidden bg-[#f9fafb] dark:bg-[#141a21]">
+        <div className="px-4 py-3 border-b border-[#dfe3e8] dark:border-[#2d3741] bg-white dark:bg-[#1c252e] flex items-center justify-between">
+          <span className="font-bold text-sm text-[#1c252e] dark:text-white">
+            Lista de Cantores Cadastrados
+          </span>
+          <Badge color="dasherPrimary" variant="light">
+            {filtered.length} aluno(s)
+          </Badge>
+        </div>
 
-        <Table verticalSpacing="sm" horizontalSpacing="md" striped highlightOnHover>
+        <Table verticalSpacing="sm" horizontalSpacing="md" highlightOnHover>
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Cantor(a)</Table.Th>
@@ -312,15 +309,15 @@ export function StudentsManager({
                 <Table.Tr key={s.id}>
                   <Table.Td>
                     <Group gap="xs">
-                      <ThemeIcon size={28} radius="xl" color="canarinhosBlue" variant="light">
+                      <ThemeIcon size={28} radius="xl" color="dasherPrimary" variant="light">
                         <IconUser size={15} />
                       </ThemeIcon>
                       <div>
-                        <Text fw={600} size="sm" c="dark.8">
+                        <Text fw={600} size="sm">
                           {s.name}
                         </Text>
                         {s.role === "admin" && (
-                          <Badge size="xs" color="yellow.7" variant="filled">
+                          <Badge size="xs" color="dasherPrimary" variant="filled">
                             Regência / Admin
                           </Badge>
                         )}
@@ -328,7 +325,7 @@ export function StudentsManager({
                     </Group>
                   </Table.Td>
                   <Table.Td>
-                    <Badge color="gray.8" variant="dot" size="md">
+                    <Badge color="gray" variant="dot" size="md">
                       {s.username}
                     </Badge>
                   </Table.Td>
@@ -343,7 +340,7 @@ export function StudentsManager({
                     </Badge>
                   </Table.Td>
                   <Table.Td style={{ textAlign: "center" }}>
-                    <Text size="sm" fw={600} c="dark.7">
+                    <Text size="sm" fw={600}>
                       {s.totalSessions}x
                     </Text>
                   </Table.Td>
@@ -352,7 +349,7 @@ export function StudentsManager({
                       <Tooltip label="Editar aluno">
                         <ActionIcon
                           variant="subtle"
-                          color="blue"
+                          color="dasherPrimary"
                           onClick={() => startEdit(s)}
                         >
                           <IconEdit size={16} />
@@ -374,7 +371,7 @@ export function StudentsManager({
             )}
           </Table.Tbody>
         </Table>
-      </Paper>
+      </div>
 
       {/* Modal de Criação de Aluno */}
       <Modal
@@ -382,7 +379,7 @@ export function StudentsManager({
         onClose={closeCreate}
         title={
           <Group gap="xs">
-            <IconUserPlus size={20} color="#1e3a5f" />
+            <IconUserPlus size={20} color="#00a76f" />
             <Text fw={700} size="md">
               Cadastrar Novo Aluno do Coro
             </Text>
@@ -447,7 +444,7 @@ export function StudentsManager({
               </Button>
               <Button
                 type="submit"
-                color="canarinhosBlue"
+                color="dasherPrimary"
                 loading={createLoading}
                 radius="md"
                 leftSection={<IconCheck size={16} />}
@@ -465,7 +462,7 @@ export function StudentsManager({
         onClose={closeEdit}
         title={
           <Group gap="xs">
-            <IconEdit size={20} color="#1e3a5f" />
+            <IconEdit size={20} color="#00a76f" />
             <Text fw={700} size="md">
               Editar Dados do Aluno
             </Text>
@@ -526,7 +523,7 @@ export function StudentsManager({
               </Button>
               <Button
                 type="submit"
-                color="canarinhosBlue"
+                color="dasherPrimary"
                 loading={editLoading}
                 radius="md"
                 leftSection={<IconCheck size={16} />}

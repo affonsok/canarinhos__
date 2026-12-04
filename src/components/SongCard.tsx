@@ -34,7 +34,7 @@ export function SongCard({
     : null;
 
   return (
-    <div className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-slate-300 hover:shadow-xs transition-all relative overflow-hidden group">
+    <div className="ds-card flex flex-col justify-between p-4 sm:p-5 hover:border-[#00a76f]/60 transition-all relative overflow-hidden group">
       <div>
         {/* ============================================================== */}
         {/* TOPO: CATEGORIA & CONTADORES                                   */}
@@ -46,42 +46,41 @@ export function SongCard({
               style={{
                 backgroundColor:
                   work.category === "natal"
-                    ? "#fee2e2"
+                    ? "#ffe9d5"
                     : work.category === "religiosas"
-                    ? "#eff6ff"
+                    ? "#cafdf5"
                     : work.category === "classicos"
-                    ? "#f5f3ff"
+                    ? "#ede9fe"
                     : work.category === "salmos"
-                    ? "#fef3c7"
+                    ? "#fff5cc"
                     : work.category === "hinos"
                     ? "#e0e7ff"
-                    : "#f0fdf4",
+                    : "#d3fcd2",
                 color:
                   work.category === "natal"
-                    ? "#991b1b"
+                    ? "#b71d18"
                     : work.category === "religiosas"
-                    ? "#1e40af"
+                    ? "#006c9c"
                     : work.category === "classicos"
                     ? "#5b21b6"
                     : work.category === "salmos"
-                    ? "#92400e"
+                    ? "#b76e00"
                     : work.category === "hinos"
                     ? "#3730a3"
-                    : "#166534",
-                border: "1px solid rgba(0,0,0,0.06)",
+                    : "#118d57",
               }}
             >
               <span>{work.subCategory || work.categoryLabel}</span>
             </span>
 
             {work.scores.length > 0 && (
-              <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold text-[#b76e00] bg-[#fff5cc] dark:bg-[#ffab00]/20 dark:text-[#ffd666] px-2 py-0.5 rounded-full">
                 Partitura
               </span>
             )}
           </div>
 
-          <span className="text-[11px] font-medium text-slate-400 shrink-0">
+          <span className="text-[11px] font-medium text-[#919eab] shrink-0">
             {work.audios.length} {work.audios.length === 1 ? "voz" : "vozes"}
           </span>
         </div>
@@ -89,33 +88,33 @@ export function SongCard({
         {/* ============================================================== */}
         {/* TÍTULO EDITORIAL & COMPOSITOR                                  */}
         {/* ============================================================== */}
-        <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug tracking-tight">
+        <h3 className="text-base sm:text-lg font-bold text-[#1c252e] dark:text-white leading-snug tracking-tight">
           {work.name}
         </h3>
 
         {work.subtitle && (
-          <p className="text-xs text-slate-500 font-medium mt-0.5 line-clamp-1 mb-3.5">
+          <p className="text-xs text-[#637381] dark:text-[#919eab] font-medium mt-0.5 line-clamp-1 mb-3.5">
             {work.subtitle}
           </p>
         )}
       </div>
 
       {/* ============================================================== */}
-      {/* DECK DE AÇÕES COMPACTO BENTO: PARTITURA + GRADE DE NAIPES      */}
+      {/* DECK DE AÇÕES COMPACTO: PARTITURA + GRADE DE NAIPES            */}
       {/* ============================================================== */}
-      <div className="space-y-2 mt-2 pt-3 border-t border-slate-100">
+      <div className="space-y-2.5 mt-2 pt-3 border-t border-dashed border-[#dfe3e8] dark:border-[#2d3741]">
         {/* Bloco de Partitura Integrada */}
         {work.scores.length > 0 && (
-          <div className="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 border border-amber-200/60">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#fff5cc]/60 dark:bg-[#ffab00]/10 border border-[#ffd666]/60 dark:border-[#ffab00]/30">
             <div className="flex items-center gap-2 min-w-0 pr-2">
-              <div className="w-6 h-6 rounded-md bg-amber-200/70 text-amber-900 flex items-center justify-center shrink-0">
-                <IconFileText size={14} />
+              <div className="w-7 h-7 rounded-lg bg-[#fff5cc] dark:bg-[#ffab00]/20 text-[#b76e00] dark:text-[#ffd666] flex items-center justify-center shrink-0">
+                <IconFileText size={15} />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-slate-900 leading-tight">
+                <p className="text-xs font-bold text-[#1c252e] dark:text-white leading-tight">
                   Partitura Geral
                 </p>
-                <p className="text-[10px] text-slate-500 truncate">
+                <p className="text-[10px] text-[#637381] dark:text-[#919eab] truncate">
                   Visualizar partitura em PDF
                 </p>
               </div>
@@ -123,7 +122,7 @@ export function SongCard({
 
             <Link
               href={`/ensaios/material/${work.scores[0].id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#c9a227] hover:bg-[#b58f1f] active:scale-95 text-slate-950 shrink-0 transition-colors shadow-2xs min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#ffab00] hover:bg-[#e69a00] active:scale-95 text-[#141a21] shrink-0 transition-colors min-h-[36px]"
             >
               <span>Ver PDF</span>
               <IconExternalLink size={13} />
@@ -135,10 +134,10 @@ export function SongCard({
         {work.audios.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#919eab]">
                 Áudios de Naipe:
               </span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-[#919eab]">
                 Clique para praticar
               </span>
             </div>
@@ -164,12 +163,12 @@ export function SongCard({
                   <Link
                     key={audio.id}
                     href={`/ensaios/material/${audio.id}`}
-                    className={`flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold border transition-all min-h-[44px] active:scale-98 ${
+                    className={`flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold border transition-all min-h-[42px] active:scale-98 ${
                       isSelectedByFilter
-                        ? "bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-xs font-bold"
+                        ? "bg-[#00a76f] text-white border-[#00a76f] font-bold"
                         : isUserVoice
-                        ? "bg-[#edf4fb] text-[#1e3a5f] border-[#accdef] font-bold hover:bg-[#d8e7f6]"
-                        : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200/80"
+                        ? "bg-[#c8fad6]/60 text-[#007867] border-[#5be49b] dark:bg-[#00a76f]/20 dark:text-[#5be49b] dark:border-[#00a76f]/50 font-bold hover:bg-[#c8fad6]"
+                        : "bg-[#f9fafb] dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#1c252e] dark:text-[#dfe3e8] border-[#dfe3e8] dark:border-[#2d3741]"
                     }`}
                   >
                     <div className="flex items-center gap-1.5 min-w-0 pr-1">
@@ -177,10 +176,10 @@ export function SongCard({
                         size={12}
                         className={
                           isSelectedByFilter
-                            ? "text-[#fde047] shrink-0"
+                            ? "text-white shrink-0"
                             : isUserVoice
-                            ? "text-[#1e3a5f] shrink-0"
-                            : "text-slate-400 shrink-0"
+                            ? "text-[#00a76f] dark:text-[#5be49b] shrink-0"
+                            : "text-[#919eab] shrink-0"
                         }
                       />
                       <span className="truncate text-xs">{buttonLabel}</span>
@@ -190,17 +189,17 @@ export function SongCard({
                       {isUserVoice && !isSelectedByFilter && (
                         <span
                           title="Seu Naipe"
-                          className="w-1.5 h-1.5 rounded-full bg-[#c9a227]"
+                          className="w-1.5 h-1.5 rounded-full bg-[#00a76f]"
                         />
                       )}
                       <IconPlayerPlay
                         size={11}
                         className={
                           isSelectedByFilter
-                            ? "text-[#fde047]"
+                            ? "text-white"
                             : isUserVoice
-                            ? "text-[#1e3a5f]"
-                            : "text-slate-400"
+                            ? "text-[#007867] dark:text-[#5be49b]"
+                            : "text-[#919eab]"
                         }
                       />
                     </div>

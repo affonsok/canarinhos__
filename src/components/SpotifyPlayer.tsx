@@ -41,17 +41,17 @@ export function SpotifyPlayer({
   }
 
   return (
-    <div className="p-5 md:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+    <div className="ds-card p-5 md:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741]">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#c8fad6] text-[#007867] dark:bg-[#00a76f]/20 dark:text-[#5be49b] flex items-center justify-center shrink-0">
             <IconBrandSpotify size={20} />
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#919eab] block">
               Reprodução via Spotify
             </span>
-            <h3 className="text-base font-bold text-slate-900 leading-tight">
+            <h3 className="text-base font-bold text-[#1c252e] dark:text-white leading-tight">
               {title}
             </h3>
           </div>
@@ -59,7 +59,7 @@ export function SpotifyPlayer({
 
         <div className="flex items-center gap-2 flex-wrap">
           {practiceLogged ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#c8fad6] text-[#007867] dark:bg-[#00a76f]/20 dark:text-[#5be49b]">
               <IconCheck size={14} />
               <span>Ensaio Computado no Ranking</span>
             </span>
@@ -69,9 +69,9 @@ export function SpotifyPlayer({
                 type="button"
                 onClick={handleLogPractice}
                 disabled={logging}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0c1e38] hover:bg-[#162c4a] text-white transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#00a76f] hover:bg-[#007867] text-white transition-colors disabled:opacity-60"
               >
-                <IconCheck size={14} className="text-[#fde047]" />
+                <IconCheck size={14} />
                 <span>{logging ? "Registrando..." : "Computar Ensaio no Ranking"}</span>
               </button>
             )
@@ -81,7 +81,7 @@ export function SpotifyPlayer({
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-[#dfe3e8] dark:border-[#2d3741] bg-[#f9fafb] dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#1c252e] dark:text-white transition-colors"
           >
             <span>Abrir no Spotify</span>
             <IconExternalLink size={13} />

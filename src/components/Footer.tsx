@@ -10,10 +10,7 @@ export function Footer({
   return (
     <Box
       component="footer"
-      style={{
-        borderTop: "1px solid #e2e8f0",
-        backgroundColor: "#ffffff",
-      }}
+      className="border-t border-dashed border-[#dfe3e8] dark:border-[#2d3741] bg-white dark:bg-[#1c252e]"
       py="xl"
       mt="auto"
     >
@@ -22,10 +19,10 @@ export function Footer({
           <Group gap="xs">
             <Box
               style={{
-                backgroundColor: "#1e3a5f",
-                color: "#c9a227",
-                borderRadius: "6px",
-                padding: "4px",
+                backgroundColor: "#00a76f",
+                color: "#ffffff",
+                borderRadius: "8px",
+                padding: "5px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -33,7 +30,7 @@ export function Footer({
             >
               <IconMusic size={18} stroke={2.5} />
             </Box>
-            <Text fw={700} size="sm" c="dark.7">
+            <Text fw={700} size="sm" className="text-[#1c252e] dark:text-white">
               Canarinhos — Canto Coral & Tradição
             </Text>
           </Group>
@@ -42,32 +39,19 @@ export function Footer({
             <Group gap="lg">
               <Link
                 href="/#historia"
-                style={{
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  color: "#64748b",
-                }}
+                className="text-[13px] text-[#637381] dark:text-[#919eab] hover:text-[#00a76f]"
               >
                 História
               </Link>
               <Link
                 href="/#atividades"
-                style={{
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  color: "#64748b",
-                }}
+                className="text-[13px] text-[#637381] dark:text-[#919eab] hover:text-[#00a76f]"
               >
                 Atividades
               </Link>
               <Link
                 href="/login"
-                style={{
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  color: "#1e3a5f",
-                  fontWeight: 600,
-                }}
+                className="text-[13px] font-semibold text-[#00a76f] hover:text-[#007867]"
               >
                 Acesso Aluno
               </Link>

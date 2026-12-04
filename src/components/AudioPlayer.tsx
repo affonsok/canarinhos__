@@ -125,27 +125,27 @@ export function AudioPlayer({
   }
 
   return (
-    <div className="p-5 md:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+    <div className="ds-card p-5 md:p-6">
       <audio ref={audioRef} src={src} preload="metadata" />
 
       {/* Topo do Player com Indicador de Registro */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+      <div className="flex items-center justify-between pb-3 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741] mb-4">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#919eab] block mb-0.5">
             Console de Reprodução Vocal
           </span>
-          <h3 className="text-base font-bold text-slate-900 leading-tight">
+          <h3 className="text-base font-bold text-[#1c252e] dark:text-white leading-tight">
             {title}
           </h3>
         </div>
 
         {practiceLogged ? (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#c8fad6] text-[#007867] dark:bg-[#00a76f]/20 dark:text-[#5be49b]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00a76f]" />
             <span>Ensaio Computado no Ranking</span>
           </span>
         ) : (
-          <span className="text-xs text-slate-400 font-medium">
+          <span className="text-xs text-[#919eab] font-medium">
             Escute para computar no ranking
           </span>
         )}
@@ -158,33 +158,33 @@ export function AudioPlayer({
           max={duration || 100}
           onChange={handleSeek}
           label={formatTime}
-          color="yellow.7"
+          color="dasherPrimary"
           size="sm"
           styles={{
-            thumb: { borderWidth: 2, borderColor: "#0c1e38" },
-            bar: { backgroundColor: "#c9a227" },
+            thumb: { borderWidth: 2, borderColor: "#007867" },
+            bar: { backgroundColor: "#00a76f" },
           }}
         />
-        <div className="flex items-center justify-between mt-1.5 text-xs font-semibold text-slate-400">
+        <div className="flex items-center justify-between mt-1.5 text-xs font-semibold text-[#919eab]">
           <span>{formatTime(currentTime)}</span>
           <span>{formatTime(duration)}</span>
         </div>
       </div>
 
-      {/* Controles do Console Bento */}
+      {/* Controles do Console */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
         {/* Play/Pause e Loop */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={togglePlay}
-            className="w-12 h-12 rounded-2xl bg-[#0c1e38] hover:bg-[#162c4a] text-white flex items-center justify-center transition-all shadow-xs active:scale-95"
+            className="w-12 h-12 rounded-2xl bg-[#00a76f] hover:bg-[#007867] text-white flex items-center justify-center transition-all shadow-xs active:scale-95"
             aria-label={playing ? "Pausar áudio" : "Reproduzir áudio"}
           >
             {playing ? (
               <IconPlayerPause size={22} />
             ) : (
-              <IconPlayerPlay size={22} className="ml-0.5 text-[#fde047]" />
+              <IconPlayerPlay size={22} className="ml-0.5 text-white" />
             )}
           </button>
 
@@ -194,8 +194,8 @@ export function AudioPlayer({
               onClick={toggleLoop}
               className={`p-2.5 rounded-xl border transition-colors ${
                 loop
-                  ? "bg-[#c9a227] text-slate-950 border-[#c9a227] font-bold shadow-2xs"
-                  : "bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200"
+                  ? "bg-[#c8fad6] text-[#007867] border-[#5be49b] dark:bg-[#00a76f]/25 dark:text-[#5be49b] font-bold"
+                  : "bg-[#f9fafb] dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#637381] dark:text-[#919eab] border-[#dfe3e8] dark:border-[#2d3741]"
               }`}
               aria-label="Repetição contínua"
             >
@@ -203,14 +203,14 @@ export function AudioPlayer({
             </button>
           </Tooltip>
 
-          <div className="text-xs text-slate-500 font-medium pl-1">
+          <div className="text-xs text-[#637381] dark:text-[#919eab] font-medium pl-1">
             {playing ? "Tocando..." : "Pronto para ensaiar"}
           </div>
         </div>
 
         {/* Velocidade de Estudo (0.75x, 1x, 1.25x) */}
-        <div className="flex items-center gap-1.5 bg-slate-50 p-1.5 rounded-xl border border-slate-200/80">
-          <span className="text-[11px] font-bold text-slate-400 px-1">
+        <div className="flex items-center gap-1.5 bg-[#f9fafb] dark:bg-[#141a21] p-1.5 rounded-xl border border-[#dfe3e8] dark:border-[#2d3741]">
+          <span className="text-[11px] font-bold text-[#919eab] px-1">
             Velocidade:
           </span>
           {[0.75, 1, 1.25].map((rate) => (
@@ -220,8 +220,8 @@ export function AudioPlayer({
               onClick={() => changeSpeed(rate)}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                 playbackRate === rate
-                  ? "bg-[#0c1e38] text-white shadow-2xs"
-                  : "bg-transparent hover:bg-white text-slate-600"
+                  ? "bg-[#00a76f] text-white shadow-2xs"
+                  : "bg-transparent hover:bg-white dark:hover:bg-[#1c252e] text-[#637381] dark:text-[#dfe3e8]"
               }`}
             >
               {rate}x
@@ -234,7 +234,7 @@ export function AudioPlayer({
           <button
             type="button"
             onClick={toggleMute}
-            className="text-slate-400 hover:text-slate-700 transition-colors"
+            className="text-[#919eab] hover:text-[#1c252e] dark:hover:text-white transition-colors"
             aria-label={muted ? "Ativar som" : "Silenciar"}
           >
             {muted || volume === 0 ? (
@@ -250,7 +250,7 @@ export function AudioPlayer({
               step={0.05}
               onChange={handleVolumeChange}
               size="xs"
-              color="canarinhosBlue"
+              color="dasherPrimary"
               label={(val) => `${Math.round(val * 100)}%`}
             />
           </div>

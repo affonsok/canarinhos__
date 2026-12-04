@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Public_Sans } from "next/font/google";
 import "@mantine/core/styles.css";
 import "@/app/globals.css";
 import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import { theme } from "@/theme";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { ThemeSync } from "@/components/ThemeSync";
+
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-public-sans",
+});
 
 export const viewport: Viewport = {
-  themeColor: "#0c1e38",
+  themeColor: "#00a76f",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -34,12 +42,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={publicSans.variable} suppressHydrationWarning>
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript defaultColorScheme="light" />
       </head>
-      <body className="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-900">
-        <MantineProvider theme={theme}>
+      <body className="min-h-screen flex flex-col font-sans antialiased bg-[#f9fafb] text-[#1c252e] dark:bg-[#141a21] dark:text-[#f9fafb]">
+        <MantineProvider theme={theme} defaultColorScheme="light">
+          <ThemeSync />
           <ServiceWorkerRegister />
           {children}
         </MantineProvider>

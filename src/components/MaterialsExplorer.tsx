@@ -150,27 +150,27 @@ export function MaterialsExplorer({
       {/* 1. MASTER TOGGLE BENTO MOBILE-FIRST: "APENAS MEU NAIPE" (DEFAULT) */}
       {/* ============================================================== */}
       {hasVoice && (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#0c1e38] text-white border border-[#1e3a5f] shadow-sm">
+        <div className="ds-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 border-[#00a76f]/40 bg-gradient-to-r from-[#c8fad6]/40 to-white dark:from-[#00a76f]/15 dark:to-[#1c252e]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#c9a227] text-slate-950 flex items-center justify-center font-black text-base shrink-0 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#00a76f] text-white flex items-center justify-center shrink-0">
               <IconMicrophone size={18} />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-extrabold text-white">
+                <span className="text-sm font-bold text-[#1c252e] dark:text-white">
                   {onlyMyVoice
                     ? `Modo Padrão Ativo: Apenas ${currentUserVoice?.toUpperCase()}`
                     : "Exibindo Todo o Repertório do Coro"}
                 </span>
                 {onlyMyVoice && (
-                  <span className="text-[10px] uppercase tracking-wider font-extrabold bg-[#c9a227]/20 text-[#fde047] border border-[#c9a227]/30 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] uppercase tracking-wider font-bold bg-[#c8fad6] text-[#007867] dark:bg-[#00a76f]/30 dark:text-[#5be49b] px-2 py-0.5 rounded-full">
                     Padrão
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-300 line-clamp-1 mt-0.5">
+              <p className="text-xs text-[#637381] dark:text-[#919eab] line-clamp-1 mt-0.5">
                 {onlyMyVoice
-                  ? `Mostrando somente as músicas que possuem faixas para o seu naipe.`
+                  ? "Mostrando somente as músicas que possuem faixas para o seu naipe."
                   : `Todas as ${allWorks.length} obras e todos os naipes estão visíveis.`}
               </p>
             </div>
@@ -181,16 +181,18 @@ export function MaterialsExplorer({
               <button
                 type="button"
                 onClick={() => toggleOnlyMyVoice(false)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs font-bold border border-white/20 transition-all text-center min-h-[44px] flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#1c252e] dark:text-white text-xs font-bold border border-[#dfe3e8] dark:border-[#2d3741] transition-all text-center min-h-[42px] flex items-center justify-center gap-1.5"
               >
                 <span>Ver Todo o Repertório</span>
-                <span className="text-[11px] text-slate-300">({allWorks.length})</span>
+                <span className="text-[11px] text-[#637381] dark:text-[#919eab]">
+                  ({allWorks.length})
+                </span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => toggleOnlyMyVoice(true)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#c9a227] hover:bg-[#b58f1f] active:scale-95 text-slate-950 text-xs font-black transition-all shadow-sm text-center min-h-[44px] flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#00a76f] hover:bg-[#007867] text-white text-xs font-bold transition-all text-center min-h-[42px] flex items-center justify-center gap-1.5"
               >
                 <IconMicrophone size={14} />
                 <span>Filtrar Meu Naipe</span>
@@ -213,7 +215,7 @@ export function MaterialsExplorer({
       {/* ============================================================== */}
       {/* 3. CONSOLE DE CONTROLE COMPACTO (Busca, Naipe & Modos)         */}
       {/* ============================================================== */}
-      <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
+      <div className="ds-card p-3.5 sm:p-4 space-y-3">
         {/* Linha Principal de Ferramentas: Busca + Seletor de Naipe + Alternador de Visualização */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           {/* Campo de Busca Rápida */}
@@ -222,7 +224,7 @@ export function MaterialsExplorer({
               placeholder="Buscar por obra, compositor (Mozart, Rutter...)..."
               value={search}
               onChange={(e) => setSearch(e.currentTarget.value)}
-              leftSection={<IconSearch size={16} className="text-slate-400" />}
+              leftSection={<IconSearch size={16} className="text-[#919eab]" />}
               rightSection={
                 search ? (
                   <ActionIcon
@@ -238,14 +240,6 @@ export function MaterialsExplorer({
               }
               radius="md"
               size="md"
-              styles={{
-                input: {
-                  backgroundColor: "#f8fafc",
-                  borderColor: "#e2e8f0",
-                  fontSize: "14px",
-                  height: "44px",
-                },
-              }}
             />
           </div>
 
@@ -266,7 +260,7 @@ export function MaterialsExplorer({
                 }}
                 radius="md"
                 size="md"
-                leftSection={<IconMicrophone size={15} className="text-slate-400" />}
+                leftSection={<IconMicrophone size={15} className="text-[#919eab]" />}
                 data={[
                   { label: "Todos os Naipes", value: "all" },
                   { label: "Soprano", value: "soprano" },
@@ -275,15 +269,6 @@ export function MaterialsExplorer({
                   { label: "Baixo", value: "baixo" },
                   { label: "Barítono", value: "baritono" },
                 ]}
-                styles={{
-                  input: {
-                    backgroundColor: "#f8fafc",
-                    borderColor: "#e2e8f0",
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    height: "44px",
-                  },
-                }}
               />
             </div>
 
@@ -291,6 +276,7 @@ export function MaterialsExplorer({
             <SegmentedControl
               size="sm"
               radius="md"
+              color="dasherPrimary"
               value={viewMode}
               onChange={(val) => setViewMode(val as any)}
               data={[
@@ -322,26 +308,17 @@ export function MaterialsExplorer({
                   ),
                 },
               ]}
-              styles={{
-                root: {
-                  backgroundColor: "#f1f5f9",
-                  border: "1px solid #e2e8f0",
-                  height: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                },
-              }}
             />
           </div>
         </div>
 
         {/* Linha de Feedback e Limpeza de Filtros */}
-        <div className="flex flex-wrap items-center justify-between text-xs pt-1.5 border-t border-slate-100 gap-1.5">
-          <span className="text-slate-500 font-medium">
-            Exibindo <strong className="text-slate-900">{filteredWorks.length}</strong> de{" "}
+        <div className="flex flex-wrap items-center justify-between text-xs pt-2 border-t border-dashed border-[#dfe3e8] dark:border-[#2d3741] gap-1.5">
+          <span className="text-[#637381] dark:text-[#919eab] font-medium">
+            Exibindo <strong className="text-[#1c252e] dark:text-white">{filteredWorks.length}</strong> de{" "}
             {allWorks.length} obras musicais{" "}
             {onlyMyVoice && (
-              <span className="text-blue-900 font-bold">
+              <span className="text-[#007867] dark:text-[#5be49b] font-bold">
                 (filtrado para {currentUserVoice})
               </span>
             )}
@@ -351,7 +328,7 @@ export function MaterialsExplorer({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="text-xs font-bold text-slate-500 hover:text-slate-900 underline flex items-center gap-1 py-1"
+              className="text-xs font-bold text-[#637381] hover:text-[#00a76f] underline flex items-center gap-1 py-1"
             >
               <IconX size={12} />
               Limpar todos os filtros
@@ -361,17 +338,17 @@ export function MaterialsExplorer({
       </div>
 
       {/* ============================================================== */}
-      {/* 4. GRADE BENTO PRINCIPAL DE OBRAS MUSICAIS                     */}
+      {/* 4. GRADE PRINCIPAL DE OBRAS MUSICAIS                           */}
       {/* ============================================================== */}
       {filteredWorks.length === 0 ? (
-        <div className="p-8 sm:p-12 rounded-2xl bg-white border border-slate-200/90 text-center shadow-2xs">
-          <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+        <div className="ds-card p-8 sm:p-12 text-center">
+          <div className="w-12 h-12 rounded-xl bg-[#f4f6f8] dark:bg-[#141a21] text-[#919eab] mx-auto flex items-center justify-center mb-3">
             <IconMicrophone size={24} />
           </div>
-          <h3 className="text-sm font-bold text-slate-900">
+          <h3 className="text-sm font-bold text-[#1c252e] dark:text-white">
             Nenhuma obra encontrada para estes filtros
           </h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4 leading-relaxed">
+          <p className="text-xs text-[#637381] dark:text-[#919eab] max-w-sm mx-auto mt-1 mb-4 leading-relaxed">
             {onlyMyVoice
               ? `Não há áudios marcados como ${currentUserVoice} para a busca atual. Toque no botão abaixo para ver todo o repertório do coro.`
               : "Tente buscar por outro termo ou limpar os filtros de coleção e naipe."}
@@ -379,7 +356,7 @@ export function MaterialsExplorer({
           <button
             type="button"
             onClick={handleClearFilters}
-            className="px-4 py-2.5 rounded-xl bg-[#0c1e38] text-white text-xs font-bold hover:bg-[#162c4a] transition-colors min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-[#00a76f] hover:bg-[#007867] text-white text-xs font-bold transition-colors min-h-[42px]"
           >
             Ver Todo o Repertório do Coro
           </button>

@@ -1,5 +1,18 @@
 import { createTheme, type MantineColorsTuple } from "@mantine/core";
 
+const dasherPrimary: MantineColorsTuple = [
+  "#e6faf2",
+  "#c8fad6",
+  "#98f0b8",
+  "#5be49b",
+  "#27cf83",
+  "#00a76f", // brand
+  "#008f5f",
+  "#007867",
+  "#006055",
+  "#004b50",
+];
+
 const canarinhosBlue: MantineColorsTuple = [
   "#edf4fb",
   "#d8e7f6",
@@ -8,7 +21,7 @@ const canarinhosBlue: MantineColorsTuple = [
   "#549ae1",
   "#398add",
   "#287ddb",
-  "#1e3a5f", // brand
+  "#1e3a5f",
   "#162c4a",
   "#0e1e34",
 ];
@@ -19,7 +32,7 @@ const canarinhosGold: MantineColorsTuple = [
   "#fbe298",
   "#f8d160",
   "#f6c332",
-  "#c9a227", // brand
+  "#c9a227",
   "#a98418",
   "#856412",
   "#62470e",
@@ -28,11 +41,12 @@ const canarinhosGold: MantineColorsTuple = [
 
 export const theme = createTheme({
   colors: {
+    dasherPrimary,
     canarinhosBlue,
     canarinhosGold,
   },
-  primaryColor: "canarinhosBlue",
+  primaryColor: "dasherPrimary",
+  primaryShade: { light: 5, dark: 5 },
   defaultRadius: "md",
-  fontFamily:
-    "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  fontFamily: "var(--font-public-sans), system-ui, sans-serif",
 });

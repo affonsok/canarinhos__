@@ -184,22 +184,22 @@ export function EventsManager({
   return (
     <Stack gap="xl">
       {/* Barra de Ação Superior */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741]">
         <div>
-          <Title order={3} fw={800} c="dark.8" className="text-base sm:text-lg">
+          <h3 className="text-base sm:text-lg font-bold text-[#1c252e] dark:text-white">
             Agenda de Compromissos & Apresentações
-          </Title>
-          <Text size="xs" c="dimmed" mt={2}>
+          </h3>
+          <p className="text-xs text-[#637381] dark:text-[#919eab] mt-0.5">
             Painel exclusivo do regente para criar, alterar e apagar compromissos do coral.
-          </Text>
+          </p>
         </div>
 
         <Button
           onClick={handleOpenCreate}
-          color="canarinhosBlue"
+          color="dasherPrimary"
           leftSection={<IconPlus size={16} />}
           radius="md"
-          className="bg-[#0c1e38] hover:bg-[#162c4a] shadow-xs self-start sm:self-auto min-h-[44px]"
+          className="self-start sm:self-auto min-h-[42px] font-semibold"
         >
           Novo Compromisso
         </Button>
@@ -207,11 +207,11 @@ export function EventsManager({
 
       {/* Lista de Eventos */}
       {events.length === 0 ? (
-        <div className="p-8 sm:p-12 rounded-2xl bg-white border border-slate-200/90 text-center shadow-2xs">
-          <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+        <div className="p-8 sm:p-12 rounded-2xl bg-[#f9fafb] dark:bg-[#141a21] border border-dashed border-[#dfe3e8] dark:border-[#2d3741] text-center">
+          <div className="w-12 h-12 rounded-xl bg-[#f4f6f8] dark:bg-[#1c252e] text-[#919eab] mx-auto flex items-center justify-center mb-3">
             <IconCalendarEvent size={24} />
           </div>
-          <Text fw={700} size="sm" c="dark.7">
+          <Text fw={700} size="sm">
             Nenhum compromisso agendado
           </Text>
           <Text size="xs" c="dimmed" mt={4}>
@@ -233,12 +233,9 @@ export function EventsManager({
             });
 
             return (
-              <Card
+              <div
                 key={evt.id}
-                padding="lg"
-                radius="md"
-                bg="white"
-                className="rounded-2xl border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-all"
+                className="p-5 rounded-2xl bg-[#f9fafb] dark:bg-[#141a21] border border-[#dfe3e8] dark:border-[#2d3741] hover:border-[#00a76f]/50 transition-all"
               >
                 <Stack gap="sm">
                   {/* Topo do Card com Data, Local e Botões Editar / Excluir */}
@@ -246,32 +243,32 @@ export function EventsManager({
                     <div>
                       <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                         <Badge
-                          color="yellow.7"
-                          variant="filled"
+                          color="dasherPrimary"
+                          variant="light"
                           size="md"
-                          style={{ color: "#1e3a5f", textTransform: "capitalize" }}
+                          style={{ textTransform: "capitalize" }}
                         >
                           {dateFormatted} às {timeFormatted}
                         </Badge>
 
                         {evt.location && (
-                          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">
-                            <IconMapPin size={13} className="text-[#1e3a5f]" />
+                          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-[#1c252e] border border-[#dfe3e8] dark:border-[#2d3741] text-[#454f5b] dark:text-[#dfe3e8] text-xs font-semibold">
+                            <IconMapPin size={13} className="text-[#00a76f]" />
                             <span>{evt.location}</span>
                           </div>
                         )}
                       </div>
 
-                      <Title order={3} fw={800} c="canarinhosBlue.7" className="text-base sm:text-lg">
+                      <h4 className="text-base sm:text-lg font-bold text-[#1c252e] dark:text-white">
                         {evt.title}
-                      </Title>
+                      </h4>
                     </div>
 
                     <Group gap="xs">
                       <Tooltip label="Editar este compromisso">
                         <ActionIcon
                           variant="light"
-                          color="blue"
+                          color="dasherPrimary"
                           size="lg"
                           radius="md"
                           onClick={() => handleOpenEdit(evt)}
@@ -298,17 +295,17 @@ export function EventsManager({
 
                   {/* Descrição / Orientações */}
                   {evt.description && (
-                    <Text size="sm" c="dark.6" lh={1.6}>
+                    <p className="text-sm text-[#637381] dark:text-[#919eab] leading-relaxed">
                       {evt.description}
-                    </Text>
+                    </p>
                   )}
 
-                  <Divider my="xs" />
+                  <Divider my="xs" className="border-dashed" />
 
                   {/* Repertório Marcado para o Evento */}
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs font-bold text-slate-800">
+                      <span className="text-xs font-bold text-[#1c252e] dark:text-[#dfe3e8]">
                         Repertório Convocado ({evt.materials?.length || 0} faixas):
                       </span>
                     </div>
@@ -325,7 +322,7 @@ export function EventsManager({
                             component={Link}
                             href={`/ensaios/material/${m.id}`}
                             variant="light"
-                            color={m.type === "score" ? "orange" : "blue"}
+                            color={m.type === "score" ? "orange" : "dasherPrimary"}
                             size="md"
                             radius="md"
                             leftSection={
@@ -348,7 +345,7 @@ export function EventsManager({
                     )}
                   </div>
                 </Stack>
-              </Card>
+              </div>
             );
           })}
         </Stack>
@@ -360,7 +357,7 @@ export function EventsManager({
         onClose={close}
         title={
           <Group gap="xs">
-            <IconCalendarEvent size={20} color="#1e3a5f" />
+            <IconCalendarEvent size={20} color="#00a76f" />
             <Text fw={700} size="md">
               {editingEvent ? "Alterar Compromisso do Coral" : "Novo Compromisso do Coral"}
             </Text>
@@ -425,9 +422,8 @@ export function EventsManager({
               </Button>
               <Button
                 type="submit"
-                color="canarinhosBlue"
+                color="dasherPrimary"
                 loading={loading}
-                className="bg-[#0c1e38] hover:bg-[#162c4a]"
               >
                 {editingEvent ? "Salvar Alterações" : "Criar Compromisso"}
               </Button>

@@ -239,23 +239,23 @@ export function StudyScheduleCard({
   }
 
   return (
-    <div className="mb-5 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+    <div className="ds-card p-4 sm:p-5">
       {/* Cabeçalho do Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-4 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741]">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#edf4fb] text-[#1e3a5f] border border-[#d8e7f6] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#c8fad6]/80 text-[#007867] dark:bg-[#00a76f]/20 dark:text-[#5be49b] flex items-center justify-center shrink-0">
             <IconBook size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              <h2 className="text-base sm:text-lg font-bold text-[#1c252e] dark:text-white leading-tight">
                 Músicas para Estudar — Próximas Aulas
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff5cc] text-[#b76e00] dark:bg-[#ffab00]/20 dark:text-[#ffd666]">
                 Quartas e Sextas
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#637381] dark:text-[#919eab] mt-0.5">
               Roteiro definido pela regência para estudo individual antes dos ensaios fixos.
             </p>
           </div>
@@ -265,9 +265,10 @@ export function StudyScheduleCard({
           <Button
             onClick={handleOpenCreate}
             size="sm"
-            radius="xl"
+            radius="md"
+            color="dasherPrimary"
             leftSection={<IconPlus size={15} />}
-            className="bg-[#0c1e38] hover:bg-[#162c4a] text-white font-bold self-start sm:self-auto min-h-[40px]"
+            className="font-semibold self-start sm:self-auto min-h-[40px]"
           >
             Adicionar Estudo de Aula
           </Button>
@@ -276,18 +277,18 @@ export function StudyScheduleCard({
 
       {/* Lista de Roteiros de Estudo */}
       {plans.length === 0 ? (
-        <div className="p-6 rounded-xl bg-slate-50/80 border border-dashed border-slate-200 text-center">
-          <p className="text-xs sm:text-sm font-semibold text-slate-600">
+        <div className="p-6 rounded-xl bg-[#f9fafb] dark:bg-[#141a21] border border-dashed border-[#dfe3e8] dark:border-[#2d3741] text-center">
+          <p className="text-xs sm:text-sm font-semibold text-[#454f5b] dark:text-[#c4cdd5]">
             Nenhuma lista de estudo cadastrada para as próximas quartas e sextas ainda.
           </p>
           {isAdmin && (
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#919eab] mt-1">
               Clique em &ldquo;Adicionar Estudo de Aula&rdquo; acima para indicar as músicas do período.
             </p>
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {plans.map((plan) => {
             const d = new Date(plan.classDate);
             const dateFormatted = d.toLocaleDateString("pt-BR", {
@@ -299,7 +300,7 @@ export function StudyScheduleCard({
             return (
               <div
                 key={plan.id}
-                className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 flex flex-col justify-between gap-3"
+                className="p-4 rounded-xl bg-[#f9fafb] dark:bg-[#141a21] border border-[#dfe3e8] dark:border-[#2d3741] flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -307,14 +308,14 @@ export function StudyScheduleCard({
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                           isSexta
-                            ? "bg-indigo-100 text-indigo-900 border border-indigo-200/70"
-                            : "bg-blue-100 text-[#0c1e38] border border-blue-200/70"
+                            ? "bg-[#cafdf5] text-[#006c9c] dark:bg-[#00b8d9]/20 dark:text-[#61f3f3]"
+                            : "bg-[#c8fad6] text-[#007867] dark:bg-[#00a76f]/20 dark:text-[#5be49b]"
                         }`}
                       >
                         <IconCalendar size={12} />
                         <span>{isSexta ? "Sexta-feira" : "Quarta-feira"}</span>
                       </span>
-                      <span className="text-xs font-bold text-slate-700 capitalize">
+                      <span className="text-xs font-bold text-[#454f5b] dark:text-[#dfe3e8] capitalize">
                         {dateFormatted}
                       </span>
                     </div>
@@ -324,7 +325,7 @@ export function StudyScheduleCard({
                         <Tooltip label="Editar estudo da aula">
                           <ActionIcon
                             variant="light"
-                            color="blue"
+                            color="dasherPrimary"
                             size="sm"
                             radius="md"
                             onClick={() => handleOpenEdit(plan)}
@@ -350,13 +351,13 @@ export function StudyScheduleCard({
                   </div>
 
                   {plan.title && (
-                    <h3 className="text-sm font-extrabold text-slate-900 mb-1">
+                    <h3 className="text-sm font-bold text-[#1c252e] dark:text-white mb-1">
                       {plan.title}
                     </h3>
                   )}
 
                   {plan.notes && (
-                    <p className="text-xs text-slate-600 mb-2.5 leading-relaxed">
+                    <p className="text-xs text-[#637381] dark:text-[#919eab] mb-2.5 leading-relaxed">
                       {plan.notes}
                     </p>
                   )}
@@ -383,20 +384,20 @@ export function StudyScheduleCard({
                       return (
                         <div
                           key={grp.id}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-slate-200/80"
+                          className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-[#1c252e] border border-[#dfe3e8] dark:border-[#2d3741]"
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <IconMusic
                                 size={13}
-                                className="text-[#c9a227] shrink-0"
+                                className="text-[#00a76f] shrink-0"
                               />
-                              <span className="text-xs font-bold text-slate-900 truncate">
+                              <span className="text-xs font-bold text-[#1c252e] dark:text-white truncate">
                                 {displayTitle}
                               </span>
                             </div>
                             {catLabel && (
-                              <span className="text-[10px] text-slate-400 font-medium pl-4 block">
+                              <span className="text-[10px] text-[#919eab] font-medium pl-4 block">
                                 {catLabel}
                               </span>
                             )}
@@ -406,7 +407,7 @@ export function StudyScheduleCard({
                             {score && (
                               <Link
                                 href={`/ensaios/material/${score.id}`}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-[#fff5cc] hover:bg-[#ffd666]/50 text-[#b76e00] dark:bg-[#ffab00]/20 dark:text-[#ffd666] transition-colors"
                               >
                                 <IconFileText size={11} />
                                 <span>PDF</span>
@@ -415,9 +416,9 @@ export function StudyScheduleCard({
                             {preferredAudio && (
                               <Link
                                 href={`/ensaios/material/${preferredAudio.id}`}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-[#0c1e38] hover:bg-[#162c4a] text-white transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-[#00a76f] hover:bg-[#007867] text-white transition-colors"
                               >
-                                <IconPlayerPlay size={11} className="text-[#fde047]" />
+                                <IconPlayerPlay size={11} />
                                 <span className="capitalize">
                                   {preferredAudio.voicePart || "Ouvir"}
                                 </span>
@@ -441,7 +442,7 @@ export function StudyScheduleCard({
         onClose={close}
         title={
           <Group gap="xs">
-            <IconBook size={20} color="#1e3a5f" />
+            <IconBook size={20} color="#00a76f" />
             <Text fw={700} size="md">
               {editingPlan
                 ? "Editar Músicas da Aula"
@@ -461,7 +462,7 @@ export function StudyScheduleCard({
             )}
 
             <div>
-              <Text size="xs" fw={700} c="dark.7" mb={6}>
+              <Text size="xs" fw={700} c="dimmed" mb={6}>
                 Atalho — Próximas Quartas e Sextas:
               </Text>
               <div className="flex flex-wrap gap-1.5">
@@ -477,8 +478,8 @@ export function StudyScheduleCard({
                       }}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                         active
-                          ? "bg-[#0c1e38] text-white border-[#0c1e38]"
-                          : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                          ? "bg-[#00a76f] text-white border-[#00a76f]"
+                          : "bg-[#f9fafb] dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#454f5b] dark:text-[#dfe3e8] border-[#dfe3e8] dark:border-[#2d3741]"
                       }`}
                     >
                       {opt.label}
@@ -503,6 +504,7 @@ export function StudyScheduleCard({
                 </Text>
                 <SegmentedControl
                   fullWidth
+                  color="dasherPrimary"
                   value={dayOfWeek}
                   onChange={(val) =>
                     setDayOfWeek(val === "sexta" ? "sexta" : "quarta")
@@ -545,11 +547,7 @@ export function StudyScheduleCard({
               <Button variant="default" onClick={close}>
                 Cancelar
               </Button>
-              <Button
-                type="submit"
-                loading={loading}
-                className="bg-[#0c1e38] hover:bg-[#162c4a]"
-              >
+              <Button type="submit" color="dasherPrimary" loading={loading}>
                 {editingPlan ? "Salvar Alterações" : "Salvar Roteiro de Estudo"}
               </Button>
             </Group>

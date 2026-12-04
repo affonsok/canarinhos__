@@ -55,23 +55,9 @@ export function MaterialCard({ material }: { material: Material }) {
   const Icon = config.icon;
 
   return (
-    <Card
-      withBorder
-      shadow="xs"
-      padding="lg"
-      radius="md"
-      component={Link}
+    <Link
       href={`/ensaios/material/${material.id}`}
-      style={{
-        textDecoration: "none",
-        backgroundColor: "#ffffff",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        transition: "all 0.2s ease",
-        cursor: "pointer",
-      }}
-      className="hover:shadow-md hover:border-canarinhos-gold"
+      className="ds-card p-4 sm:p-5 flex flex-col justify-between hover:border-[#00a76f] transition-all cursor-pointer group"
     >
       <div>
         <Group justify="space-between" align="center" mb="sm">
@@ -87,7 +73,7 @@ export function MaterialCard({ material }: { material: Material }) {
           {material.voicePart && (
             <Badge
               size="xs"
-              variant="outline"
+              variant="light"
               color={voiceColors[material.voicePart.toLowerCase()] || "gray"}
               style={{ textTransform: "capitalize" }}
             >
@@ -96,25 +82,21 @@ export function MaterialCard({ material }: { material: Material }) {
           )}
         </Group>
 
-        <Text fw={700} size="md" c="dark.8" lh={1.3} mb="xs">
+        <p className="font-bold text-sm sm:text-base text-[#1c252e] dark:text-white leading-snug mb-2">
           {material.title}
-        </Text>
+        </p>
       </div>
 
-      <Box mt="md" pt="xs" style={{ borderTop: "1px solid #f1f5f9" }}>
-        <Group justify="space-between" align="center">
-          <Text size="xs" c="dimmed">
-            {new Date(material.uploadedAt).toLocaleDateString("pt-BR")}
-          </Text>
+      <div className="mt-3 pt-2.5 border-t border-dashed border-[#dfe3e8] dark:border-[#2d3741] flex items-center justify-between">
+        <span className="text-xs text-[#919eab]">
+          {new Date(material.uploadedAt).toLocaleDateString("pt-BR")}
+        </span>
 
-          <Group gap={4} c="canarinhosBlue.7">
-            <Text size="xs" fw={700}>
-              Abrir
-            </Text>
-            <IconArrowRight size={14} />
-          </Group>
-        </Group>
-      </Box>
-    </Card>
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#00a76f] group-hover:translate-x-0.5 transition-transform">
+          Abrir
+          <IconArrowRight size={14} />
+        </span>
+      </div>
+    </Link>
   );
 }

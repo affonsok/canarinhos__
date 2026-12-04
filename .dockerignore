@@ -5,6 +5,7 @@
 .vscode
 node_modules
 ensaio
+dasher-ui-v1.0.0
 prisma/*.db
 prisma/*.db-journal
 .env*.local

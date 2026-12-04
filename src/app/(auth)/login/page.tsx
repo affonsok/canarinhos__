@@ -199,41 +199,55 @@ function LoginForm() {
   ];
 
   return (
-    <Box
-      className="bg-[#f8fafc] min-h-screen flex items-center justify-center p-3 sm:p-6"
-    >
+    <Box className="bg-[#f9fafb] dark:bg-[#141a21] min-h-screen flex items-center justify-center p-4 sm:p-6">
       <Container size={460} w="100%" className="px-0">
-        <Stack align="center" mb="lg">
+        <Stack align="center" mb="lg" gap={6}>
           <Link href="/" style={{ textDecoration: "none" }}>
-            <Group gap="xs">
+            <Group gap="xs" justify="center">
               <Box
                 component="img"
                 src="/images/logo-canarinhos-transparent.png"
                 alt="Logo Canarinhos"
                 style={{
-                  width: "52px",
-                  height: "52px",
+                  width: "48px",
+                  height: "48px",
                   objectFit: "contain",
                 }}
               />
               <div>
-                <Text fw={800} size="xl" c="canarinhosBlue.7" style={{ letterSpacing: "0.02em", lineHeight: 1.1 }}>
-                  Canarinhos de Campo Largo
+                <Text
+                  fw={800}
+                  size="xl"
+                  className="text-[#1c252e] dark:text-white"
+                  style={{ letterSpacing: "-0.01em", lineHeight: 1.1 }}
+                >
+                  Canarinhos
                 </Text>
-                <Text size="xs" c="canarinhosGold.7" fw={700}>
+                <Text size="xs" fw={700} style={{ color: "#00a76f" }}>
                   Área do Cantor • Portal de Ensaios
                 </Text>
               </div>
             </Group>
           </Link>
+          <Text size="sm" c="dimmed" ta="center" mt={4}>
+            {mode === "login"
+              ? "Bem-vindo de volta! Acesse suas partituras e áudios de naipe."
+              : "Crie seu acesso de coralista escolhendo o seu naipe vocal."}
+          </Text>
         </Stack>
 
-        <Paper withBorder shadow="sm" p={{ base: "lg", sm: "xl" }} radius="24px" bg="white" className="border-slate-200/90">
-          {/* Alternador Mobile-First: Entrar vs Cadastrar */}
+        <Paper
+          withBorder
+          p={{ base: "lg", sm: "xl" }}
+          radius="xl"
+          className="ds-card border-[#dfe3e8] dark:border-[#2d3741] bg-white dark:bg-[#1c252e]"
+        >
+          {/* Alternador: Entrar vs Cadastrar */}
           <SegmentedControl
             fullWidth
             size="md"
-            radius="xl"
+            radius="lg"
+            color="dasherPrimary"
             value={mode}
             onChange={(val) => {
               setMode(val as any);
@@ -259,7 +273,7 @@ function LoginForm() {
                 ),
               },
             ]}
-            className="mb-5 bg-slate-100 p-1 border border-slate-200"
+            className="mb-5"
           />
 
           {error && (
@@ -322,18 +336,18 @@ function LoginForm() {
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.currentTarget.checked)}
                   size="sm"
-                  color="canarinhosBlue"
+                  color="dasherPrimary"
                 />
 
                 <Button
                   type="submit"
                   fullWidth
                   loading={loading}
-                  color="canarinhosBlue"
-                  radius="xl"
+                  color="dasherPrimary"
+                  radius="md"
                   size="md"
-                  fw={800}
-                  className="h-12 shadow-sm bg-[#0c1e38] hover:bg-[#162c4a]"
+                  fw={700}
+                  className="h-12"
                 >
                   Entrar nos Ensaios
                 </Button>
@@ -386,19 +400,17 @@ function LoginForm() {
                           onClick={() => setRegVoicePart(v.value)}
                           className={`p-2.5 rounded-xl text-left border transition-all ${
                             isSelected
-                              ? "bg-[#0c1e38] text-white border-[#0c1e38] shadow-xs font-bold"
-                              : "bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200"
+                              ? "bg-[#00a76f] text-white border-[#00a76f] font-bold"
+                              : "bg-[#f9fafb] dark:bg-[#141a21] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#1c252e] dark:text-[#dfe3e8] border-[#dfe3e8] dark:border-[#2d3741]"
                           }`}
                         >
                           <div className="flex items-center justify-between mb-0.5">
                             <span className="text-xs font-bold">{v.label}</span>
-                            {isSelected && (
-                              <IconCheck size={14} className="text-[#fde047]" />
-                            )}
+                            {isSelected && <IconCheck size={14} />}
                           </div>
                           <span
                             className={`text-[10px] block leading-tight ${
-                              isSelected ? "text-slate-300" : "text-slate-400"
+                              isSelected ? "text-[#c8fad6]" : "text-[#919eab]"
                             }`}
                           >
                             {v.desc}
@@ -411,7 +423,7 @@ function LoginForm() {
 
                 <PasswordInput
                   label="Crie uma Senha"
-                  placeholder="Mínimo 4 caracteres (ex: 123456)"
+                  placeholder="Mínimo 4 caracteres"
                   required
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.currentTarget.value)}
@@ -424,11 +436,11 @@ function LoginForm() {
                   type="submit"
                   fullWidth
                   loading={loading}
-                  color="yellow.6"
-                  radius="xl"
+                  color="dasherPrimary"
+                  radius="md"
                   size="md"
-                  fw={800}
-                  className="h-12 shadow-sm text-[#0c1e38] bg-[#c9a227] hover:bg-[#b58f1f]"
+                  fw={700}
+                  className="h-12"
                 >
                   Concluir Cadastro e Iniciar Ensaios
                 </Button>
@@ -436,7 +448,12 @@ function LoginForm() {
             </form>
           )}
 
-          <Group justify="space-between" mt="xl" pt="sm" className="border-t border-slate-100">
+          <Group
+            justify="space-between"
+            mt="xl"
+            pt="sm"
+            className="border-t border-dashed border-[#dfe3e8] dark:border-[#2d3741]"
+          >
             <Anchor
               component={Link}
               href="/"

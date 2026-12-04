@@ -82,21 +82,21 @@ export function CategoryAccordionView({
         <Accordion.Item
           key={sec.id}
           value={sec.id}
-          className="bg-white border border-slate-200/90 rounded-2xl mb-3 overflow-hidden shadow-2xs"
+          className="ds-card mb-3 overflow-hidden"
         >
-          <Accordion.Control className="px-4 py-3 hover:bg-slate-50/70 transition-colors">
+          <Accordion.Control className="px-4 py-3 hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] transition-colors">
             <div className="flex items-center justify-between pr-3">
               <div className="text-left">
-                <h4 className="text-sm font-bold text-slate-900 leading-tight">
+                <h4 className="text-sm font-bold text-[#1c252e] dark:text-white leading-tight">
                   {sec.title}
                 </h4>
-                <p className="text-[11px] text-slate-400 font-medium mt-0.5">
+                <p className="text-[11px] text-[#919eab] font-medium mt-0.5">
                   {sec.works.length}{" "}
                   {sec.works.length === 1 ? "música catalogada" : "músicas catalogadas"}
                 </p>
               </div>
 
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f4f6f8] dark:bg-[#141a21] text-[#637381] dark:text-[#919eab]">
                 {sec.works.reduce((acc, w) => acc + w.allMaterials.length, 0)} materiais
               </span>
             </div>
@@ -107,21 +107,21 @@ export function CategoryAccordionView({
               {sec.works.map((work) => (
                 <div
                   key={work.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:border-slate-300 transition-all"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[#f9fafb] dark:bg-[#141a21] border border-[#dfe3e8] dark:border-[#2d3741] hover:border-[#00a76f]/50 transition-all"
                 >
                   <div className="min-w-0 pr-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900 truncate">
+                      <span className="text-sm font-bold text-[#1c252e] dark:text-white truncate">
                         {work.name}
                       </span>
                       {work.scores.length > 0 && (
-                        <span className="text-[10px] font-semibold text-amber-800 bg-amber-100/70 px-1.5 py-0.2 rounded">
+                        <span className="text-[10px] font-bold text-[#b76e00] bg-[#fff5cc] dark:bg-[#ffab00]/20 dark:text-[#ffd666] px-1.5 py-0.5 rounded">
                           PDF
                         </span>
                       )}
                     </div>
                     {work.subtitle && (
-                      <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
+                      <p className="text-xs text-[#637381] dark:text-[#919eab] font-medium truncate mt-0.5">
                         {work.subtitle}
                       </p>
                     )}
@@ -132,7 +132,7 @@ export function CategoryAccordionView({
                     {work.scores.length > 0 && (
                       <Link
                         href={`/ensaios/material/${work.scores[0].id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-200 transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#fff5cc] hover:bg-[#ffd666]/50 text-[#b76e00] dark:bg-[#ffab00]/20 dark:text-[#ffd666] transition-colors"
                       >
                         <IconFileText size={13} />
                         <span>Partitura</span>
@@ -163,10 +163,10 @@ export function CategoryAccordionView({
                           href={`/ensaios/material/${audio.id}`}
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                             isSelectedByFilter
-                              ? "bg-[#1e3a5f] text-white border-[#1e3a5f] font-bold"
+                              ? "bg-[#00a76f] text-white border-[#00a76f] font-bold"
                               : isUserVoice
-                              ? "bg-[#edf4fb] text-[#1e3a5f] border-[#accdef] font-bold"
-                              : "bg-white hover:bg-slate-100 text-slate-800 border-slate-200"
+                              ? "bg-[#c8fad6]/70 text-[#007867] border-[#5be49b] dark:bg-[#00a76f]/20 dark:text-[#5be49b] dark:border-[#00a76f]/50 font-bold"
+                              : "bg-white dark:bg-[#1c252e] hover:bg-[#f4f6f8] dark:hover:bg-[#25303b] text-[#1c252e] dark:text-[#dfe3e8] border-[#dfe3e8] dark:border-[#2d3741]"
                           }`}
                         >
                           <IconPlayerPlay size={11} />

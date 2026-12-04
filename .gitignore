@@ -42,3 +42,6 @@ venv/
 # SQLite dev database
 prisma/*.db
 prisma/*.db-journal
+
+# Local reference template
+dasher-ui-v1.0.0/

@@ -3,14 +3,54 @@
 @tailwind utilities;
 
 :root {
-  --canarinhos-blue: #1e3a5f;
-  --canarinhos-gold: #c9a227;
+  --ds-primary: #00a76f;
+  --ds-primary-lighter: #c8fad6;
+  --ds-primary-dark: #007867;
+  --ds-surface: #f9fafb;
+  --ds-border: #dfe3e8;
+}
+
+.dark {
+  --ds-surface: #141a21;
+  --ds-border: #2d3741;
 }
 
 body {
-  @apply text-slate-900 bg-white;
+  @apply bg-[#f9fafb] text-[#1c252e] dark:bg-[#141a21] dark:text-[#f9fafb];
 }
 
 a {
   @apply transition-colors;
+}
+
+.ds-card {
+  @apply rounded-2xl bg-white dark:bg-[#1c252e] border border-[#dfe3e8] dark:border-[#2d3741] shadow-[0_1px_2px_rgba(145,158,171,0.16)] dark:shadow-none;
+}
+
+.ds-gradient-success {
+  background: linear-gradient(320deg, rgba(211, 252, 210, 0.75) 0%, #ffffff 70%);
+}
+.dark .ds-gradient-success {
+  background: linear-gradient(320deg, rgba(0, 167, 111, 0.18) 0%, #1c252e 70%);
+}
+
+.ds-gradient-info {
+  background: linear-gradient(320deg, rgba(202, 253, 245, 0.75) 0%, #ffffff 70%);
+}
+.dark .ds-gradient-info {
+  background: linear-gradient(320deg, rgba(0, 184, 217, 0.18) 0%, #1c252e 70%);
+}
+
+.ds-gradient-warning {
+  background: linear-gradient(320deg, rgba(255, 245, 204, 0.75) 0%, #ffffff 70%);
+}
+.dark .ds-gradient-warning {
+  background: linear-gradient(320deg, rgba(255, 171, 0, 0.18) 0%, #1c252e 70%);
+}
+
+.ds-gradient-danger {
+  background: linear-gradient(320deg, rgba(255, 233, 213, 0.75) 0%, #ffffff 70%);
+}
+.dark .ds-gradient-danger {
+  background: linear-gradient(320deg, rgba(255, 86, 48, 0.18) 0%, #1c252e 70%);
 }

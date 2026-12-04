@@ -25,15 +25,7 @@ export async function Header({
   return (
     <Box
       component="header"
-      style={{
-        backgroundColor: "#1e3a5f",
-        borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-        color: "#fff",
-        position: "sticky",
-        top: 0,
-        zIndex: 100,
-        backdropFilter: "blur(8px)",
-      }}
+      className="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-[#1c252e]/90 border-b border-dashed border-[#dfe3e8] dark:border-[#2d3741]"
       py="xs"
     >
       <Container size="lg">
@@ -55,15 +47,15 @@ export async function Header({
                 <Text
                   fw={800}
                   size="md"
+                  className="text-[#1c252e] dark:text-white"
                   style={{
-                    letterSpacing: "0.02em",
-                    color: "#fff",
+                    letterSpacing: "-0.01em",
                     lineHeight: 1.1,
                   }}
                 >
                   Canarinhos de Campo Largo
                 </Text>
-                <Text size="xs" style={{ color: "#c9a227", fontWeight: 600 }}>
+                <Text size="xs" style={{ color: "#00a76f", fontWeight: 700 }}>
                   Instituto São Domingos Sávio
                 </Text>
               </div>
@@ -76,23 +68,13 @@ export async function Header({
               <>
                 <Link
                   href="/#historia"
-                  style={{
-                    textDecoration: "none",
-                    color: "#e2e8f0",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                  }}
+                  className="text-sm font-medium text-[#637381] dark:text-[#919eab] hover:text-[#00a76f]"
                 >
                   História
                 </Link>
                 <Link
                   href="/#edital-bolsistas"
-                  style={{
-                    textDecoration: "none",
-                    color: "#e2e8f0",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                  }}
+                  className="text-sm font-medium text-[#637381] dark:text-[#919eab] hover:text-[#00a76f]"
                 >
                   Edital
                 </Link>
@@ -102,12 +84,11 @@ export async function Header({
             {session?.user ? (
               <Group gap="xs">
                 <Badge
-                  color="yellow.6"
+                  color="dasherPrimary"
                   variant="light"
                   size="lg"
                   radius="sm"
                   leftSection={<IconUser size={14} />}
-                  style={{ color: "#c9a227" }}
                 >
                   {session.user.name || "Aluno"}
                 </Badge>
@@ -115,11 +96,11 @@ export async function Header({
                   component={Link}
                   href="/ensaios"
                   variant="filled"
-                  color="yellow.6"
+                  color="dasherPrimary"
                   size="sm"
                   radius="md"
                   leftSection={<IconMicrophone size={16} />}
-                  style={{ color: "#1e3a5f", fontWeight: 800 }}
+                  fw={700}
                 >
                   Área de Ensaios
                 </Button>
@@ -127,7 +108,7 @@ export async function Header({
                   component={Link}
                   href="/api/auth/signout"
                   variant="subtle"
-                  color="gray.2"
+                  color="gray"
                   size="xs"
                   radius="md"
                   leftSection={<IconLogout size={14} />}
@@ -140,15 +121,11 @@ export async function Header({
                 component={Link}
                 href="/login"
                 variant="filled"
-                color="yellow.6"
+                color="dasherPrimary"
                 size="sm"
                 radius="md"
                 leftSection={<IconMicrophone size={16} />}
-                style={{
-                  color: "#1e3a5f",
-                  fontWeight: 800,
-                  boxShadow: "0 4px 14px rgba(201, 162, 39, 0.4)",
-                }}
+                fw={700}
               >
                 Área de Ensaios
               </Button>
