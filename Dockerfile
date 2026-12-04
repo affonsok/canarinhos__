@@ -6,8 +6,11 @@ FROM base AS deps
 WORKDIR /app
 
 COPY package*.json ./
+RUN npm ci
+
 COPY prisma/schema.prisma ./prisma/schema.prisma
-RUN npm ci && npx prisma generate
+ENV DATABASE_URL="file:/app/prisma/dev.db"
+RUN npx prisma generate
 
 # 2. Build (sem copiar public/materials para não inflar a camada de build)
 FROM base AS builder
@@ -21,6 +24,7 @@ COPY public/images ./public/images
 COPY public/manifest.json public/sw.js ./public/
 
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV DATABASE_URL="file:/app/prisma/dev.db"
 ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN npm run build
 
