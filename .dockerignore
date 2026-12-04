@@ -1,0 +1,15 @@
+.git
+.gitignore
+.next
+.agents
+.vscode
+node_modules
+ensaio
+prisma/*.db
+prisma/*.db-journal
+.env*.local
+*.tsbuildinfo
+__pycache__
+.venv
+venv
+nul

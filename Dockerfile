@@ -1,22 +1,27 @@
 FROM node:20-alpine AS base
 RUN apk add --no-cache libc6-compat openssl
 
-# 1. Dependências
+# 1. Dependências e Prisma Client (camada cacheada)
 FROM base AS deps
 WORKDIR /app
 
 COPY package*.json ./
-COPY prisma ./prisma/
-RUN npm ci
+COPY prisma/schema.prisma ./prisma/schema.prisma
+RUN npm ci && npx prisma generate
 
-# 2. Build
+# 2. Build (sem copiar public/materials para não inflar a camada de build)
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY package.json next.config.mjs tsconfig.json tailwind.config.ts postcss.config.cjs .eslintrc.json ./
+COPY prisma ./prisma
+COPY src ./src
+COPY public/icons ./public/icons
+COPY public/images ./public/images
+COPY public/manifest.json public/sw.js ./public/
 
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npx prisma generate
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN npm run build
 
 # 3. Execução em Produção
@@ -31,13 +36,19 @@ ENV HOSTNAME="0.0.0.0"
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
-COPY --chown=nextjs:nodejs --from=builder /app/public ./public
-COPY --chown=nextjs:nodejs --from=builder /app/package.json ./package.json
-COPY --chown=nextjs:nodejs --from=builder /app/node_modules ./node_modules
+# Camadas pesadas em cache separado (sem chown recursivo em dezenas de milhares de arquivos)
+COPY --from=deps /app/node_modules ./node_modules
+COPY public/materials ./public/materials
+COPY public/icons ./public/icons
+COPY public/images ./public/images
+COPY public/manifest.json public/sw.js ./public/
+
+# Arquivos da aplicação que mudam com frequência
+COPY --chown=nextjs:nodejs package.json ./package.json
 COPY --chown=nextjs:nodejs --from=builder /app/.next ./.next
-COPY --chown=nextjs:nodejs --from=builder /app/prisma ./prisma
-COPY --chown=nextjs:nodejs --from=builder /app/scripts ./scripts
-COPY --chown=nextjs:nodejs --from=builder /app/docker-entrypoint.sh ./docker-entrypoint.sh
+COPY --chown=nextjs:nodejs prisma ./prisma
+COPY --chown=nextjs:nodejs scripts ./scripts
+COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
 
 RUN chmod +x /app/docker-entrypoint.sh && \
     mkdir -p /app/node_modules/@prisma/engines && \
