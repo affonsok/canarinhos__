@@ -47,12 +47,14 @@ COPY public/manifest.json public/sw.js ./public/
 COPY --chown=nextjs:nodejs package.json ./package.json
 COPY --chown=nextjs:nodejs --from=builder /app/.next ./.next
 COPY --chown=nextjs:nodejs prisma ./prisma
+COPY --chown=nextjs:nodejs prisma ./prisma-src
 COPY --chown=nextjs:nodejs scripts ./scripts
 COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
 
-RUN chmod +x /app/docker-entrypoint.sh && \
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh && \
+    chmod +x /app/docker-entrypoint.sh && \
     mkdir -p /app/node_modules/@prisma/engines && \
-    chown -R nextjs:nodejs /app/node_modules/@prisma /app/prisma
+    chown -R nextjs:nodejs /app/node_modules/@prisma /app/prisma /app/prisma-src
 
 USER nextjs
 

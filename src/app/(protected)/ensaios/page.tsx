@@ -217,36 +217,41 @@ export default async function EnsaiosPage() {
   }
 
   // 7. Carrega roteiros de estudo das próximas aulas (Quartas e Sextas) para TODOS os usuários
-  const dbPlans = await prisma.rehearsalPlan.findMany({
-    include: {
-      groups: {
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          materials: {
-            select: {
-              id: true,
-              title: true,
-              type: true,
-              voicePart: true,
+  let rehearsalPlans: RehearsalPlanItem[] = [];
+  try {
+    const dbPlans = await prisma.rehearsalPlan.findMany({
+      include: {
+        groups: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            materials: {
+              select: {
+                id: true,
+                title: true,
+                type: true,
+                voicePart: true,
+              },
             },
           },
+          orderBy: { name: "asc" },
         },
-        orderBy: { name: "asc" },
       },
-    },
-    orderBy: { classDate: "asc" },
-  });
+      orderBy: { classDate: "asc" },
+    });
 
-  const rehearsalPlans: RehearsalPlanItem[] = dbPlans.map((p) => ({
-    id: p.id,
-    title: p.title,
-    classDate: p.classDate.toISOString(),
-    dayOfWeek: p.dayOfWeek,
-    notes: p.notes,
-    groups: p.groups,
-  }));
+    rehearsalPlans = dbPlans.map((p) => ({
+      id: p.id,
+      title: p.title,
+      classDate: p.classDate.toISOString(),
+      dayOfWeek: p.dayOfWeek,
+      notes: p.notes,
+      groups: p.groups,
+    }));
+  } catch (err) {
+    console.error("Erro ao carregar roteiros de estudo:", err);
+  }
 
   return (
     <EnsaiosDashboard
