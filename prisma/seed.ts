@@ -19,6 +19,7 @@ const VOICE_KEYWORDS: Record<string, VoicePart> = {
   GRAVES: 'baixo',
   GUIA: 'guia',
   SOLO: 'solo',
+  TODOS: 'todos',
 };
 
 function detectVoicePart(fileName: string): VoicePart | null {
@@ -91,7 +92,16 @@ async function main() {
         if (!stat.isFile()) continue;
 
         const ext = path.extname(file).toLowerCase();
-        const mimeType = ext === '.mp4' ? 'audio/mp4' : ext === '.mp3' ? 'audio/mpeg' : 'application/octet-stream';
+        const mimeType =
+          ext === '.mp4' || ext === '.m4a'
+            ? 'audio/mp4'
+            : ext === '.mp3'
+              ? 'audio/mpeg'
+              : ext === '.wav'
+                ? 'audio/wav'
+                : ext === '.ogg'
+                  ? 'audio/ogg'
+                  : 'application/octet-stream';
         const voicePart = detectVoicePart(file);
 
         await prisma.material.create({
@@ -137,6 +147,34 @@ async function main() {
       }
     }
   }
+
+  // Faixa externa do Spotify: Somos os teus servidores, Senhor! (Coro Paulus)
+  const spotifySlug = 'religiosas-e-liturgicas-somos-os-teus-servidores-senhor';
+  let spotifyGroupId = groupMap.get(spotifySlug);
+  if (!spotifyGroupId) {
+    const spotifyGroup = await prisma.materialGroup.create({
+      data: {
+        name: 'Somos os Teus Servidores, Senhor!',
+        slug: spotifySlug,
+      },
+    });
+    spotifyGroupId = spotifyGroup.id;
+    groupMap.set(spotifySlug, spotifyGroupId);
+    console.log(`  📁 Grupo criado (Spotify): ${spotifyGroup.name} (${spotifySlug})`);
+  }
+
+  await prisma.material.create({
+    data: {
+      title: 'Todos (Spotify)',
+      type: 'audio',
+      voicePart: 'todos',
+      groupId: spotifyGroupId,
+      localPath: 'https://open.spotify.com/track/0qF5lWPjtd2H7ydBxILPYp',
+      fileName: 'spotify-track-0qF5lWPjtd2H7ydBxILPYp',
+      mimeType: 'audio/spotify',
+    },
+  });
+  materialCount++;
 
   // Cria usuário de teste
   const testEmail = 'aluno@canarinhos.com';

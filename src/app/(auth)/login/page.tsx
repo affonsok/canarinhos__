@@ -2,7 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useState } from "react";
+import { FormEvent, Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Container,
@@ -17,7 +17,7 @@ import {
   Box,
   Anchor,
   Stack,
-  Badge,
+  Checkbox,
   SegmentedControl,
   SimpleGrid,
 } from "@mantine/core";
@@ -48,8 +48,25 @@ function LoginForm() {
   const [mode, setMode] = useState<"login" | "register">(defaultTab as any);
 
   // Campos de Login
-  const [login, setLogin] = useState("affonsokopmann");
-  const [password, setPassword] = useState("123456");
+  const [login, setLogin] = useState("");
+  const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("canarinhos_saved_credentials");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.login === "string" && typeof parsed.password === "string") {
+          setLogin(parsed.login);
+          setPassword(parsed.password);
+          setRememberMe(true);
+        }
+      }
+    } catch {
+      // Ignora erro ao ler credenciais salvas
+    }
+  }, []);
 
   // Campos de Cadastro
   const [regName, setRegName] = useState("");
@@ -85,6 +102,22 @@ function LoginForm() {
     if (result?.error) {
       setError("Credenciais inválidas. Verifique seu login e senha.");
       return;
+    }
+
+    try {
+      if (rememberMe) {
+        localStorage.setItem(
+          "canarinhos_saved_credentials",
+          JSON.stringify({
+            login: login.trim().toLowerCase(),
+            password,
+          })
+        );
+      } else {
+        localStorage.removeItem("canarinhos_saved_credentials");
+      }
+    } catch {
+      // Ignora erro ao salvar no localStorage
     }
 
     window.location.href = result?.url || callbackUrl;
@@ -262,7 +295,8 @@ function LoginForm() {
                 <TextInput
                   label="Login do Aluno"
                   description="Nome e sobrenome juntos (sem espaços)"
-                  placeholder="ex: affonsokopmann"
+                  placeholder="Seu login de aluno"
+                  autoComplete="username"
                   required
                   value={login}
                   onChange={(e) => setLogin(e.currentTarget.value)}
@@ -274,6 +308,7 @@ function LoginForm() {
                 <PasswordInput
                   label="Senha"
                   placeholder="Sua senha"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.currentTarget.value)}
@@ -282,22 +317,13 @@ function LoginForm() {
                   size="md"
                 />
 
-                <Box
-                  p="xs"
-                  className="rounded-xl bg-amber-50/70 border border-amber-200/80"
-                >
-                  <Group justify="space-between">
-                    <Text size="xs" fw={700} c="dark.8">
-                      Acesso de Demonstração:
-                    </Text>
-                    <Badge size="xs" color="yellow.8" variant="light">
-                      Teste Rápido
-                    </Badge>
-                  </Group>
-                  <Text size="xs" c="dark.6" mt={4}>
-                    Login: <strong>affonsokopmann</strong> / Senha: <strong>123456</strong>
-                  </Text>
-                </Box>
+                <Checkbox
+                  label="Lembrar meu login e senha neste dispositivo"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.currentTarget.checked)}
+                  size="sm"
+                  color="canarinhosBlue"
+                />
 
                 <Button
                   type="submit"

@@ -68,20 +68,15 @@ def clean_folder_name(name: str) -> str:
     return cleaned.strip()
 
 def extract_group_name(rel_path: Path) -> str:
-    """Extrai o nome do grupo/música do caminho relativo dentro de ensaio/, limpando numeração."""
+    """Extrai o slug do grupo combinando categoria (pasta raiz) e obra (subpasta)."""
     parts = rel_path.parts
     if not parts:
         return "sem-grupo"
-    # Primeira parte é sempre o grupo principal (limpa)
-    group = clean_folder_name(parts[0])
-    # Se houver subpasta numerada (ex: "1. Canto de Entrada"), usa ela como subgrupo limpo
-    if len(parts) > 2:
-        subgroup = parts[1]
-        # Verifica se é uma subpasta de música específica (não apenas naipe)
-        if re.match(r"\d+\.\s", subgroup) or re.match(r"\d+\.", subgroup):
-            cleaned_sub = clean_folder_name(subgroup)
-            return slugify(f"{group} {cleaned_sub}")
-    return slugify(group)
+    category = clean_folder_name(parts[0])
+    if len(parts) >= 3:
+        song = clean_folder_name(parts[1])
+        return slugify(f"{category} {song}")
+    return slugify(category)
 
 
 def clean_filename(name: str) -> str:

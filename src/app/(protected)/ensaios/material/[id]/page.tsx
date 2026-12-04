@@ -10,6 +10,7 @@ import {
   IconPlayerPlay,
 } from "@tabler/icons-react";
 import { AudioPlayer } from "@/components/AudioPlayer";
+import { SpotifyPlayer } from "@/components/SpotifyPlayer";
 import { PdfViewer } from "@/components/PdfViewer";
 import type { Material } from "@/components/types";
 import { authOptions } from "@/lib/auth";
@@ -190,6 +191,12 @@ export default async function MaterialDetailPage({
                 Arquivo de mídia não encontrado para este registro.
               </p>
             </div>
+          ) : isAudio && mediaSrc.includes("open.spotify.com/track/") ? (
+            <SpotifyPlayer
+              src={mediaSrc}
+              title={material.title}
+              materialId={material.id}
+            />
           ) : isAudio ? (
             <AudioPlayer
               src={mediaSrc}
